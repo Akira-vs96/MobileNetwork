@@ -41,10 +41,10 @@
                       "Entity": "ML_05_TimeSeries"
                     }
                   },
-                  "Property": "TS Actual GB"
+                  "Property": "TS Actual KAZ GB"
                 }
               },
-              "queryRef": "ML_05_TimeSeries.TS Actual GB"
+              "queryRef": "ML_05_TimeSeries.TS Actual KAZ GB"
             },
             {
               "field": {
@@ -54,10 +54,10 @@
                       "Entity": "ML_05_TimeSeries"
                     }
                   },
-                  "Property": "TS Moving Avg 3Y"
+                  "Property": "TS Moving Avg 3Y KAZ"
                 }
               },
-              "queryRef": "ML_05_TimeSeries.TS Moving Avg 3Y"
+              "queryRef": "ML_05_TimeSeries.TS Moving Avg 3Y KAZ"
             },
             {
               "field": {
@@ -67,10 +67,10 @@
                       "Entity": "ML_05_TimeSeries"
                     }
                   },
-                  "Property": "TS ETS Forecast GB"
+                  "Property": "TS ETS KAZ GB"
                 }
               },
-              "queryRef": "ML_05_TimeSeries.TS ETS Forecast GB"
+              "queryRef": "ML_05_TimeSeries.TS ETS KAZ GB"
             },
             {
               "field": {
@@ -80,10 +80,10 @@
                       "Entity": "ML_05_TimeSeries"
                     }
                   },
-                  "Property": "TS ARIMA Forecast GB"
+                  "Property": "TS ARIMA KAZ GB"
                 }
               },
-              "queryRef": "ML_05_TimeSeries.TS ARIMA Forecast GB"
+              "queryRef": "ML_05_TimeSeries.TS ARIMA KAZ GB"
             }
           ]
         }
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Уақыттық қатар және 2027–2034 жж. болжамы (ETS және ARIMA)'"
+                  "Value": "'Қазақстан: уақыттық қатар және 2027–2034 жж. болжамы (ETS/ARIMA)'"
                 }
               }
             }

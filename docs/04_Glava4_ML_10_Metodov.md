@@ -7,7 +7,7 @@
 - **Сравнение моделей (Test 20%):**
   - `LinearRegression`: $R^2 = 0.2643$ ($R^2_{\text{log}} = 0.9477$, MAE = 2203.34 ПБ)
   - `Ridge`: $R^2 = 0.2636$ ($R^2_{\text{log}} = 0.9477$, MAE = 2204.73 ПБ)
-  - `RandomForestRegressor`: **$R^2 = 0.8055$** ($R^2_{\text{log}} = 0.9936$, MAE = 794.58 ПБ) — нелинейная модель существенно превосходит линейные за счет учета мультипликативного эффекта населения, ВВП и 4G/5G.
+  - `RandomForestRegressor`: **$R^2 = 0.8086$** ($R^2_{\text{log}} = 0.9935$, MAE = 789.83 ПБ) — нелинейная модель существенно превосходит линейные за счет учета мультипликативного эффекта населения, ВВП и 4G/5G.
 
 ## 4.2. Кластеризация K-Means (`02_clustering_results.csv`)
 - Выполнена сегментация **205 стран** (срез 2024 г.) на $k = 4$ кластера, **Silhouette Score = 0.3839**:
@@ -18,11 +18,11 @@
 
 ## 4.3. Классификация (`03_classification_results.csv`, `03_confusion_matrix.csv`)
 - **Цель:** предсказание категории потребления `Consumption_Tier` (`Low`, `Medium`, `High`, `Ultra-High`), Train/Test = 80/20.
-- `DecisionTree`: Accuracy = **0.9152**, F1 (weighted) = **0.9152**.
-- `LogisticRegression`: Accuracy = **0.9350**, Precision = 0.9366, Recall = 0.9350, F1 = **0.9350**.
+- `DecisionTree`: Accuracy = **0.9152**, F1 (weighted) = **0.9144**.
+- `LogisticRegression`: Accuracy = **0.9350**, Precision = 0.9366, Recall = 0.9350, F1 = **0.9354**.
 
 ## 4.4. Ассоциативные правила (`04_association_rules.csv`)
-- Алгоритмом **Apriori** (`mlxtend`) найдены сильные правила (30 правил, **Max Lift = 5.8834**, средняя Confidence = **83.8%**):
+- Алгоритмом **Apriori** (`mlxtend`) найдены сильные правила (15 уникальных правил, **Max Lift = 5.8212**, средняя Confidence = **82.7%**):
   - Например: `[Has_5G + High_GDP] => [High_Download_Speed + UltraHigh_Traffic_User]` — подтверждает, что наличие 5G и высокого ВВП в разы повышает вероятность сверхвысокого потребления трафика.
 
 ## 4.5. Временные ряды и прогноз до 2034 г. (`05_timeseries_forecast.csv`)
@@ -36,7 +36,7 @@
 
 ## 4.7. Поиск аномалий (`07_anomalies_results.csv`)
 - Сравнение статистического метода (`Z-score` / `IQR`) и ML-метода (`Isolation Forest`, contamination=4%):
-  - `Isolation Forest` выявил **173 аномальных наблюдения**, совпадение со статистическим методом — **63 строки**.
+  - `Isolation Forest` выявил **164 аномальных наблюдения**, совпадение со статистическим методом — **69 строк** (всего **196** уникальных аномалий, 4.55%, при исключении базового 2006 года из YoY-расчётов).
   - Основные причины аномалий: всплеск трафика в **2020 г. (COVID-19 lockdown surge)** и резкие скачки при запуске сетей **4G/5G**.
 
 ## 4.8. Нейронные сети MLP (`08_neural_network_results.csv`)
@@ -45,7 +45,7 @@
   - `MLPRegressor(64, 32)` показал $R^2_{\text{log}} = 0.9952$.
 
 ## 4.9. Наивный Байес (`09_naive_bayes_results.csv`)
-- `GaussianNB`: Accuracy = **0.9141**, Precision = 0.9183, Recall = 0.9141, F1 = **0.9141** (сопоставимо с `DecisionTree`, но уступает `LogisticRegression` и `MLP`).
+- `GaussianNB`: Accuracy = **0.9141**, Precision = 0.9183, Recall = 0.9141, F1 = **0.9153** (сопоставимо с `DecisionTree`, но уступает `LogisticRegression` и `MLP`).
 
 ## 4.10. k-ближайших соседей k-NN (`10_knn_comparison.csv`)
 - Перебор $k \in \{3, 5, 7, 9\}$ после `StandardScaler`: оптимальное значение **$k = 9$** с Accuracy = **0.9141**.

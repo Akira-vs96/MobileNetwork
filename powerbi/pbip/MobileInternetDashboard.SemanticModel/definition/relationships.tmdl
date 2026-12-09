@@ -50,3 +50,8 @@ relationship 4ed416b5-886c-48d6-b396-10c4295f9bb1
 	fromColumn: ML_07_Anomalies.Year
 	toColumn: Dim_Calendar.Year
 
+relationship a661da4a-5518-46cf-a02c-ebb79202bf17
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Calendar.Date
+	toColumn: LocalDateTable_f0d0ba7b-fc89-4771-846e-6d2c04c41ef8.Date
+

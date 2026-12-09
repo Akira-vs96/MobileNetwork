@@ -10,7 +10,7 @@
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Calendar"
+                      "Entity": "Strat_Scenarios"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Scenario_Name"
                 }
               },
-              "queryRef": "Dim_Calendar.Year",
+              "queryRef": "Strat_Scenarios.Scenario_Name",
               "active": true
             }
           ]
@@ -38,26 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ML_05_TimeSeries"
+                      "Entity": "Strat_Scenarios"
                     }
                   },
-                  "Property": "TS ETS Forecast GB"
+                  "Property": "Scenario Forecast 2034 (GB/mo)"
                 }
               },
-              "queryRef": "ML_05_TimeSeries.TS ETS Forecast GB"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ML_05_TimeSeries"
-                    }
-                  },
-                  "Property": "TS ARIMA Forecast GB"
-                }
-              },
-              "queryRef": "ML_05_TimeSeries.TS ARIMA Forecast GB"
+              "queryRef": "Strat_Scenarios.Scenario Forecast 2034 (GB/mo)"
             }
           ]
         }
@@ -77,7 +64,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Стратегиялық болжам траекториясы: 2027–2034 жж. трафик өсімі (ГБ/ай)'"
+                  "Value": "'2034 ж. сценарийлік талдау: ҚР орташа мобильді трафигі (ГБ/ай)'"
                 }
               }
             }
@@ -85,6 +72,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

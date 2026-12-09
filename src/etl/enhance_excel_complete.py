@@ -145,9 +145,10 @@ def add_toolpak_and_solver_sheet(wb):
     ws["A1"] = "Excel Analysis ToolPak (Көптік регрессия) және Excel Solver (5G CapEx оңтайландыру)"
     ws["A1"].font = Font(bold=True, size=14, color="1F4E78")
 
-    # 1. Analysis ToolPak Regression Summary (OLS на clean_master_data.csv)
+    # 1. Analysis ToolPak Regression Summary (OLS на clean_master_data.csv с Log_Population)
     m = pd.read_csv(CLEAN_CSV)
-    X_cols = ["GDP_per_capita_USD", "4G_5G_Coverage_Pct", "Cost_Per_1GB_USD", "Smartphone_Penetration_Pct", "Internet_Users_Pct"]
+    m["Log_Population"] = np.log1p(m["Population"])
+    X_cols = ["Log_Population", "GDP_per_capita_USD", "4G_5G_Coverage_Pct", "Cost_Per_1GB_USD", "Smartphone_Penetration_Pct", "Internet_Users_Pct"]
     X = sm.add_constant(m[X_cols])
     y = np.log1p(m["Mobile_Data_Traffic_PB"])
     ols = sm.OLS(y, X).fit()
@@ -173,11 +174,11 @@ def add_toolpak_and_solver_sheet(wb):
         ws.cell(i, 5, round(float(ols.pvalues[name]), 6))
 
     # 2. Excel Solver Optimization Model: Оңтайлы 5G/4G бюджетін бөлу ($500M)
-    ws["A19"] = "2. Excel Solver — ҚР өңірлері бойынша 5G/4G инвестицияларын оңтайландыру (Бюджет <= $500 млн)"
-    ws["A19"].font = Font(bold=True, size=12, color="1F4E78")
+    ws["A21"] = "2. Excel Solver — ҚР өңірлері бойынша 5G/4G инвестицияларын оңтайландыру (Бюджет <= $500 млн)"
+    ws["A21"].font = Font(bold=True, size=12, color="1F4E78")
     s_headers = ["ҚР макроөңірі", "Мақсатты тиімділік (ПБ / $1 млн)", "Мин. бюджет ($ млн)", "Макс. бюджет ($ млн)", "Solver шешімі: Бюджет ($ млн)", "Күтілетін трафик өсімі (ПБ)"]
     for j, h in enumerate(s_headers, 1):
-        c = ws.cell(20, j, h)
+        c = ws.cell(22, j, h)
         c.fill, c.font = HDR_FILL, HDR_FONT
 
     zones = [
@@ -194,7 +195,7 @@ def add_toolpak_and_solver_sheet(wb):
     bounds = [(z[2], z[3]) for z in zones]
     res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
 
-    for i, (z, x_opt) in enumerate(zip(zones, res.x), 21):
+    for i, (z, x_opt) in enumerate(zip(zones, res.x), 23):
         ws.cell(i, 1, z[0])
         ws.cell(i, 2, z[1])
         ws.cell(i, 3, z[2])
@@ -204,13 +205,13 @@ def add_toolpak_and_solver_sheet(wb):
         c_sol.font = Font(bold=True)
         ws.cell(i, 6, f"=B{i}*E{i}").number_format = "#,##0.0"
 
-    ws.cell(27, 1, "БАРЛЫҒЫ (Бюджет / Трафик өсімі ПБ)").font = Font(bold=True)
-    ws.cell(27, 5, "=SUM(E21:E26)").font = Font(bold=True)
-    ws.cell(27, 6, "=SUMPRODUCT(B21:B26,E21:E26)").font = Font(bold=True)
-    ws.cell(28, 1, "Solver бюджет шектеуі ($ млн):")
-    ws.cell(28, 5, 500)
-    ws.cell(29, 1, "Шектеуді тексеру (<= 500):")
-    ws.cell(29, 5, '=IF(E27<=E28,"Орындалды","Асып кетті")')
+    ws.cell(29, 1, "БАРЛЫҒЫ (Бюджет / Трафик өсімі ПБ)").font = Font(bold=True)
+    ws.cell(29, 5, "=SUM(E23:E28)").font = Font(bold=True)
+    ws.cell(29, 6, "=SUMPRODUCT(B23:B28,E23:E28)").font = Font(bold=True)
+    ws.cell(30, 1, "Solver бюджет шектеуі ($ млн):")
+    ws.cell(30, 5, 500)
+    ws.cell(31, 1, "Шектеуді тексеру (<= 500):")
+    ws.cell(31, 5, '=IF(E29<=E30,"Орындалды","Асып кетті")')
 
     for col in "ABCDEF":
         ws.column_dimensions[col].width = 28

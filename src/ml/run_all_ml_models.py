@@ -35,6 +35,7 @@ from sklearn.metrics import (
     recall_score,
     silhouette_score,
 )
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
@@ -44,7 +45,8 @@ from sklearn.tree import DecisionTreeClassifier
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
-warnings.filterwarnings("ignore")
+warnings.filterwarnings("ignore", category=ConvergenceWarning)
+warnings.filterwarnings("ignore", category=UserWarning, module="statsmodels")
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "output" / "ml_results"
@@ -157,7 +159,7 @@ def run_regression(df, benchmarks):
         rmse = np.sqrt(mean_squared_error(y[te_idx], pred_te))
 
         benchmarks.append({
-            "Method_Group": "1_Regression",
+            "Method_Group": "01_Regression",
             "Model_Name": name,
             "Target": "Mobile_Data_Traffic_PB",
             "Primary_Metric_Name": "R2_Score",
@@ -204,7 +206,7 @@ def run_clustering(df, benchmarks):
 
     best_k, best_sil, best_lbl = 4, -1.0, None
     sil_scores = {}
-    for k in [3, 4]:
+    for k in [2, 3, 4]:
         km = KMeans(n_clusters=k, n_init=20, random_state=42)
         lbl = km.fit_predict(X_s)
         sil = silhouette_score(X_s, lbl)
@@ -229,14 +231,14 @@ def run_clustering(df, benchmarks):
     snap["Silhouette_Score"] = round(best_sil, 4)
 
     benchmarks.append({
-        "Method_Group": "2_Clustering",
+        "Method_Group": "02_Clustering",
         "Model_Name": f"KMeans (k={best_k})",
         "Target": "Country_Digital_Segments_2024",
         "Primary_Metric_Name": "Silhouette_Score",
         "Primary_Metric_Value": round(best_sil, 4),
         "Secondary_Metric_Name": "Num_Clusters",
         "Secondary_Metric_Value": best_k,
-        "Extra_Info": f"Countries={len(snap)}",
+        "Extra_Info": f"Countries={len(snap)}; Sil(k=2)={sil_scores[2]:.4f}, Sil(k=3)={sil_scores[3]:.4f}, Sil(k=4)={sil_scores[4]:.4f}",
     })
 
     cols = [
@@ -301,7 +303,7 @@ def run_classification(df, benchmarks):
             "Test_Size": len(y_te),
         })
         benchmarks.append({
-            "Method_Group": "3_Classification",
+            "Method_Group": "03_Classification",
             "Model_Name": name,
             "Target": "Consumption_Tier",
             "Primary_Metric_Name": "Accuracy",
@@ -311,13 +313,16 @@ def run_classification(df, benchmarks):
             "Extra_Info": f"Precision={prec:.4f}; Recall={rec:.4f}",
         })
 
+        order_map = {"Low": 1, "Medium": 2, "High": 3, "Ultra-High": 4}
         cm = confusion_matrix(y_te, pred)
         for i, actual_lbl in enumerate(classes):
             for j, pred_lbl in enumerate(classes):
                 cm_rows.append({
                     "Model": name,
                     "Actual_Class": actual_lbl,
+                    "Actual_Order": order_map[actual_lbl],
                     "Predicted_Class": pred_lbl,
+                    "Predicted_Order": order_map[pred_lbl],
                     "Count": int(cm[i, j]),
                 })
 
@@ -338,7 +343,6 @@ def run_association_rules(df, benchmarks):
         "Has_5G": df["5G_Coverage_Pct"] >= 10.0,
         "High_4G_Coverage": df["4G_Coverage_Pct"] >= 75.0,
         "Low_Cost_1GB": df["Cost_Per_1GB_USD"] <= 2.0,
-        "High_Traffic_User": df["Avg_Traffic_Per_User_GB"] >= 5.0,
         "UltraHigh_Traffic_User": df["Avg_Traffic_Per_User_GB"] >= 15.0,
         "High_Urbanization": df["Urban_Pop_Pct"] >= 70.0,
         "High_Smartphone": df["Smartphone_Penetration_Pct"] >= 65.0,
@@ -348,11 +352,25 @@ def run_association_rules(df, benchmarks):
 
     freq = apriori(b, min_support=0.10, use_colnames=True)
     rules = association_rules(freq, metric="lift", min_threshold=1.15)
-    rules = rules[rules["confidence"] >= 0.55].sort_values(["lift", "confidence"], ascending=False).head(30).copy()
+    rules = rules[
+        (rules["confidence"] >= 0.60)
+        & (rules["antecedents"].apply(len) <= 2)
+        & (rules["consequents"].apply(len) <= 2)
+    ].copy()
 
     rules["Antecedents"] = rules["antecedents"].apply(lambda s: " + ".join(sorted(list(s))))
     rules["Consequents"] = rules["consequents"].apply(lambda s: " + ".join(sorted(list(s))))
-    rules["Rule_Text"] = rules["Antecedents"] + "  =>  " + rules["Consequents"]
+    rules["Rule_Text"] = rules["Antecedents"] + " => " + rules["Consequents"]
+    rules["Rule_Len"] = rules["Rule_Text"].str.len()
+    rules["Sup_R"] = rules["support"].round(4)
+    rules["Conf_R"] = rules["confidence"].round(4)
+    rules["Lift_R"] = rules["lift"].round(4)
+    rules = (
+        rules.sort_values(["lift", "confidence", "Rule_Len"], ascending=[False, False, True])
+        .drop_duplicates(subset=["Sup_R", "Conf_R", "Lift_R"], keep="first")
+        .head(15)
+        .copy()
+    )
     rules["Interpretation"] = rules.apply(
         lambda r: f"При наличии [{r['Antecedents']}] вероятность [{r['Consequents']}] равна {r['confidence']*100:.1f}% (Lift={r['lift']:.2f}x)",
         axis=1,
@@ -367,7 +385,7 @@ def run_association_rules(df, benchmarks):
     }).round(4).reset_index(drop=True)
 
     benchmarks.append({
-        "Method_Group": "4_Association_Rules",
+        "Method_Group": "04_Association_Rules",
         "Model_Name": "Apriori (mlxtend)",
         "Target": "Digital_Feature_Cooccurrence",
         "Primary_Metric_Name": "Max_Lift",
@@ -402,11 +420,15 @@ def forecast_series(series, scope_name):
 
     try:
         arima_full = ARIMA(s.values, order=(1, 2, 1)).fit()
-        arima_fc = arima_full.forecast(8)
+        arima_res = arima_full.get_forecast(8)
+        arima_fc = arima_res.predicted_mean
+        arima_ci = np.asarray(arima_res.conf_int(alpha=0.05))
         arima_in = arima_full.fittedvalues
     except Exception:
         arima_full = ARIMA(s.values, order=(1, 1, 0)).fit()
-        arima_fc = arima_full.forecast(8)
+        arima_res = arima_full.get_forecast(8)
+        arima_fc = arima_res.predicted_mean
+        arima_ci = np.asarray(arima_res.conf_int(alpha=0.05))
         arima_in = arima_full.fittedvalues
 
     rows = []
@@ -419,6 +441,8 @@ def forecast_series(series, scope_name):
             "Moving_Avg_3Y": round(float(ma3.iloc[i]), 4) if pd.notna(ma3.iloc[i]) else None,
             "ETS_Fitted_Or_Forecast": round(float(ets_full.fittedvalues[i]), 4),
             "ARIMA_Fitted_Or_Forecast": round(float(arima_in[i]), 4),
+            "ARIMA_CI_Lower": None,
+            "ARIMA_CI_Upper": None,
             "Validation_MAPE_Pct": round(float(mape_ets), 2),
         })
     for step, y in enumerate(range(2027, 2035)):
@@ -430,6 +454,8 @@ def forecast_series(series, scope_name):
             "Moving_Avg_3Y": None,
             "ETS_Fitted_Or_Forecast": round(float(max(0.0, ets_fc[step])), 4),
             "ARIMA_Fitted_Or_Forecast": round(float(max(0.0, arima_fc[step])), 4),
+            "ARIMA_CI_Lower": round(float(max(0.0, arima_ci[step, 0])), 4),
+            "ARIMA_CI_Upper": round(float(max(0.0, arima_ci[step, 1])), 4),
             "Validation_MAPE_Pct": round(float(mape_ets), 2),
         })
     return pd.DataFrame(rows), mape_ets
@@ -445,7 +471,7 @@ def run_time_series(df, benchmarks):
 
     out = pd.concat([df_kz, df_wld], ignore_index=True)
     benchmarks.append({
-        "Method_Group": "5_Time_Series",
+        "Method_Group": "05_Time_Series",
         "Model_Name": "Holt-Winters ETS + ARIMA(1,2,1)",
         "Target": "Avg_Traffic_Per_User_GB (2027-2034)",
         "Primary_Metric_Name": "Validation_MAPE_KAZ_Pct",
@@ -489,7 +515,7 @@ def run_pca(df, benchmarks):
     })
 
     benchmarks.append({
-        "Method_Group": "6_PCA",
+        "Method_Group": "06_PCA",
         "Model_Name": "PCA (2 Components)",
         "Target": "10D_Digital_Features",
         "Primary_Metric_Name": "Cumulative_Variance_Pct",
@@ -508,23 +534,38 @@ def run_pca(df, benchmarks):
 def run_anomalies(df, benchmarks):
     print("[ML 7/10] Anomaly Detection (Z-score & IQR vs Isolation Forest)...")
     d = df.copy()
-    # Z-score внутри каждого года для логарифма трафика и YoY роста
+    # Z-score внутри каждого года для логарифма трафика и стоимости 1 ГБ
     d["Log_Avg_GB"] = np.log1p(d["Avg_Traffic_Per_User_GB"])
     d["Z_Score_Traffic"] = d.groupby("Year")["Log_Avg_GB"].transform(
         lambda s: (s - s.mean()) / (s.std() if s.std() > 0 else 1.0)
     )
-    d["Z_Score_YoY"] = (d["YoY_Traffic_Growth_Pct"] - d["YoY_Traffic_Growth_Pct"].mean()) / d["YoY_Traffic_Growth_Pct"].std()
+    d["Z_Score_Cost"] = d.groupby("Year")["Cost_Per_1GB_USD"].transform(
+        lambda s: (s - s.mean()) / (s.std() if s.std() > 0 else 1.0)
+    )
 
-    q1 = d["YoY_Traffic_Growth_Pct"].quantile(0.25)
-    q3 = d["YoY_Traffic_Growth_Pct"].quantile(0.75)
+    # Исключаем искусственное нулевое значение YoY для 2006 г. (нет предыдущего года)
+    mask_yoy = d["Year"] > 2006
+    yoy_valid = d.loc[mask_yoy, "YoY_Traffic_Growth_Pct"]
+    yoy_mean, yoy_std = yoy_valid.mean(), yoy_valid.std()
+    d["Z_Score_YoY"] = 0.0
+    d.loc[mask_yoy, "Z_Score_YoY"] = (yoy_valid - yoy_mean) / (yoy_std if yoy_std > 0 else 1.0)
+
+    q1 = yoy_valid.quantile(0.25)
+    q3 = yoy_valid.quantile(0.75)
     iqr = q3 - q1
-    d["Is_Anomaly_Stat"] = ((d["Z_Score_Traffic"].abs() > 2.4) | (d["Z_Score_YoY"].abs() > 2.5)
-                            | (d["YoY_Traffic_Growth_Pct"] > q3 + 2.5 * iqr)).astype(int)
+    d["Is_Anomaly_Stat"] = (
+        (d["Z_Score_Traffic"].abs() > 2.4)
+        | (mask_yoy & ((d["Z_Score_YoY"].abs() > 2.5) | (d["YoY_Traffic_Growth_Pct"] > q3 + 2.5 * iqr)))
+    ).astype(int)
 
     iso = IsolationForest(contamination=0.04, random_state=42)
-    iso_feats = d[["Log_Avg_GB", "YoY_Traffic_Growth_Pct", "4G_5G_Coverage_Pct", "Cost_Per_1GB_USD"]]
-    d["IsoForest_Score"] = np.round(iso.fit_predict(iso_feats), 4)
-    d["Is_Anomaly_IsoForest"] = (d["IsoForest_Score"] == -1).astype(int)
+    iso_cols = ["Z_Score_Traffic", "Z_Score_YoY", "Z_Score_Cost", "4G_5G_Coverage_Pct"]
+    d["IsoForest_Score"] = 0.0
+    d["Is_Anomaly_IsoForest"] = 0
+    iso_feats = d.loc[mask_yoy, iso_cols]
+    iso.fit(iso_feats)
+    d.loc[mask_yoy, "IsoForest_Score"] = np.round(iso.decision_function(iso_feats), 4)
+    d.loc[mask_yoy, "Is_Anomaly_IsoForest"] = (iso.predict(iso_feats) == -1).astype(int)
     d["Is_Anomaly_Any"] = ((d["Is_Anomaly_Stat"] == 1) | (d["Is_Anomaly_IsoForest"] == 1)).astype(int)
 
     def explain(r):
@@ -532,8 +573,10 @@ def run_anomalies(df, benchmarks):
             return "Normal"
         if r["Year"] == 2020 and r["YoY_Traffic_Growth_Pct"] > 45:
             return "COVID-19 lockdown surge"
+        if r["YoY_Traffic_Growth_Pct"] > 120 and (r["4G_5G_Coverage_Pct"] >= 10 or r["Year"] >= 2012):
+            return "4G/5G rollout surge"
         if r["YoY_Traffic_Growth_Pct"] > 120:
-            return "4G/5G rollout or statistical spike"
+            return "Early-stage base-effect spike"
         if r["Z_Score_Traffic"] > 2.4:
             return "Extreme per-user traffic leader"
         return "Multi-feature outlier (Isolation Forest)"
@@ -545,20 +588,20 @@ def run_anomalies(df, benchmarks):
     n_both = int(((d["Is_Anomaly_Stat"] == 1) & (d["Is_Anomaly_IsoForest"] == 1)).sum())
 
     benchmarks.append({
-        "Method_Group": "7_Anomaly_Detection",
+        "Method_Group": "07_Anomaly_Detection",
         "Model_Name": "Z-Score/IQR vs IsolationForest",
         "Target": "Traffic_Outliers",
         "Primary_Metric_Name": "Anomalies_IsoForest",
         "Primary_Metric_Value": n_iso,
         "Secondary_Metric_Name": "Anomalies_Statistical",
         "Secondary_Metric_Value": n_stat,
-        "Extra_Info": f"Overlap={n_both} rows",
+        "Extra_Info": f"Overlap={n_both} rows; Unique={int(d['Is_Anomaly_Any'].sum())}",
     })
 
     cols = [
         "Country_Code", "Country_Name", "Region", "Year",
         "Avg_Traffic_Per_User_GB", "Mobile_Data_Traffic_PB", "YoY_Traffic_Growth_Pct",
-        "Z_Score_Traffic", "Z_Score_YoY", "Is_Anomaly_Stat",
+        "Z_Score_Traffic", "Z_Score_YoY", "IsoForest_Score", "Is_Anomaly_Stat",
         "Is_Anomaly_IsoForest", "Is_Anomaly_Any", "Anomaly_Reason"
     ]
     out = d[cols].round(4)
@@ -608,7 +651,7 @@ def run_neural_network(df, benchmarks):
 
     last = rows[-1]
     benchmarks.append({
-        "Method_Group": "8_Neural_Networks",
+        "Method_Group": "08_Neural_Networks",
         "Model_Name": "MLPClassifier (64, 32)",
         "Target": "Consumption_Tier",
         "Primary_Metric_Name": "Test_Accuracy",
@@ -644,8 +687,10 @@ def run_naive_bayes(df, benchmarks):
     r_cls = recall_score(y_te, pred, average=None, zero_division=0)
     f_cls = f1_score(y_te, pred, average=None, zero_division=0)
 
+    order_map = {"OVERALL_WEIGHTED": 0, "Low": 1, "Medium": 2, "High": 3, "Ultra-High": 4}
     rows = [{
         "Class_Label": "OVERALL_WEIGHTED",
+        "Class_Order": 0,
         "Model": "GaussianNB",
         "Accuracy": round(acc, 4),
         "Precision": round(prec, 4),
@@ -656,6 +701,7 @@ def run_naive_bayes(df, benchmarks):
     for i, cls in enumerate(le.classes_):
         rows.append({
             "Class_Label": cls,
+            "Class_Order": order_map[cls],
             "Model": "GaussianNB",
             "Accuracy": round(acc, 4),
             "Precision": round(float(p_cls[i]), 4),
@@ -665,7 +711,7 @@ def run_naive_bayes(df, benchmarks):
         })
 
     benchmarks.append({
-        "Method_Group": "9_Naive_Bayes",
+        "Method_Group": "09_Naive_Bayes",
         "Model_Name": "GaussianNB",
         "Target": "Consumption_Tier",
         "Primary_Metric_Name": "Accuracy",

@@ -6,9 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Dim_Calendar","Dim_Country","Dim_Region","Fact_Mobile_Usage","Fact_Group_By","ML_00_Benchmark","ML_01_Regression","ML_02_Clustering","ML_03_Classification","ML_03_ConfusionMatrix","ML_04_AssociationRules","ML_05_TimeSeries","ML_06_PCA","ML_07_Anomalies","ML_08_NeuralNet","ML_09_NaiveBayes","ML_10_kNN","Strat_Action_Plan"]
+annotation PBI_QueryOrder = ["Dim_Calendar","Dim_Country","Dim_Region","Fact_Mobile_Usage","Fact_Group_By","ML_00_Benchmark","ML_01_Regression","ML_02_Clustering","ML_03_Classification","ML_03_ConfusionMatrix","ML_04_AssociationRules","ML_05_TimeSeries","ML_06_PCA","ML_07_Anomalies","ML_08_NeuralNet","ML_09_NaiveBayes","ML_10_kNN","Strat_Action_Plan","Strat_Scenarios","pProjectDir"]
 
 annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
 
 ref table Dim_Calendar
 ref table Dim_Country
@@ -28,6 +30,9 @@ ref table ML_08_NeuralNet
 ref table ML_09_NaiveBayes
 ref table ML_10_kNN
 ref table Strat_Action_Plan
+ref table Strat_Scenarios
+ref table DateTableTemplate_2f94ae91-3207-4fb2-881b-26ee276e2a85
+ref table LocalDateTable_f0d0ba7b-fc89-4771-846e-6d2c04c41ef8
 
 ref cultureInfo en-US
 

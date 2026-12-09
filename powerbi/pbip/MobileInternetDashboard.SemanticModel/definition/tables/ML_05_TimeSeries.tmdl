@@ -29,6 +29,26 @@ table ML_05_TimeSeries
 		formatString: 0.00
 		lineageTag: 9b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d6e
 
+	measure 'TS Actual KAZ GB' = CALCULATE(AVERAGE(ML_05_TimeSeries[Actual_Avg_GB]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+		formatString: 0.00
+		lineageTag: 9b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d6f
+
+	measure 'TS ETS KAZ GB' = CALCULATE(AVERAGE(ML_05_TimeSeries[ETS_Fitted_Or_Forecast]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+		formatString: 0.00
+		lineageTag: 9b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d70
+
+	measure 'TS ARIMA KAZ GB' = CALCULATE(AVERAGE(ML_05_TimeSeries[ARIMA_Fitted_Or_Forecast]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+		formatString: 0.00
+		lineageTag: 9b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d71
+
+	measure 'TS Moving Avg 3Y KAZ' = CALCULATE(AVERAGE(ML_05_TimeSeries[Moving_Avg_3Y]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+		formatString: 0.00
+		lineageTag: 9b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d72
+
+	measure 'TS Validation MAPE KAZ (%)' = CALCULATE(AVERAGE(ML_05_TimeSeries[Validation_MAPE_Pct]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+		formatString: 0.00
+		lineageTag: 9b2c3d4e-5f6a-7b8c-9d0e-1f2a3b4c5d73
+
 	column Scope
 		dataType: string
 		lineageTag: ceb91da4-6309-4c1e-8526-ae1b435e62b9
@@ -83,13 +103,27 @@ table ML_05_TimeSeries
 		summarizeBy: none
 		sourceColumn: Validation_MAPE_Pct
 
+	column ARIMA_CI_Lower
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9bd7c757-8284-49a5-80fb-79b97d479c84
+		summarizeBy: none
+		sourceColumn: ARIMA_CI_Lower
+
+	column ARIMA_CI_Upper
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9bd7c757-8284-49a5-80fb-79b97d479c85
+		summarizeBy: none
+		sourceColumn: ARIMA_CI_Upper
+
 	partition ML_05_TimeSeries = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\05_timeseries_forecast.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(pProjectDir & "\output\ml_results\05_timeseries_forecast.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Scope", type text}, {"Year", Int64.Type}, {"Record_Type", type text}, {"Actual_Avg_GB", type number}, {"Moving_Avg_3Y", type number}, {"ETS_Fitted_Or_Forecast", type number}, {"ARIMA_Fitted_Or_Forecast", type number}, {"Validation_MAPE_Pct", type number}}, "en-US")
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Scope", type text}, {"Year", Int64.Type}, {"Record_Type", type text}, {"Actual_Avg_GB", type number}, {"Moving_Avg_3Y", type number}, {"ETS_Fitted_Or_Forecast", type number}, {"ARIMA_Fitted_Or_Forecast", type number}, {"ARIMA_CI_Lower", type number}, {"ARIMA_CI_Upper", type number}, {"Validation_MAPE_Pct", type number}}, "en-US")
 				in
 				    ChangedType
 

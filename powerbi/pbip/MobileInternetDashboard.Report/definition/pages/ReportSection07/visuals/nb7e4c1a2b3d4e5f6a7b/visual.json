@@ -35,60 +35,42 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ML_09_NaiveBayes"
-                        }
-                      },
-                      "Property": "Precision"
+                    "SourceRef": {
+                      "Entity": "ML_09_NaiveBayes"
                     }
                   },
-                  "Function": 1
+                  "Property": "NB Precision"
                 }
               },
-              "queryRef": "Avg(ML_09_NaiveBayes.Precision)",
-              "nativeQueryRef": "Average of Precision"
+              "queryRef": "ML_09_NaiveBayes.NB Precision"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ML_09_NaiveBayes"
-                        }
-                      },
-                      "Property": "Recall"
+                    "SourceRef": {
+                      "Entity": "ML_09_NaiveBayes"
                     }
                   },
-                  "Function": 1
+                  "Property": "NB Recall"
                 }
               },
-              "queryRef": "Avg(ML_09_NaiveBayes.Recall)",
-              "nativeQueryRef": "Average of Recall"
+              "queryRef": "ML_09_NaiveBayes.NB Recall"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ML_09_NaiveBayes"
-                        }
-                      },
-                      "Property": "F1_Score"
+                    "SourceRef": {
+                      "Entity": "ML_09_NaiveBayes"
                     }
                   },
-                  "Function": 1
+                  "Property": "NB F1-Score"
                 }
               },
-              "queryRef": "Avg(ML_09_NaiveBayes.F1_Score)",
-              "nativeQueryRef": "Average of F1_Score"
+              "queryRef": "ML_09_NaiveBayes.NB F1-Score"
             }
           ]
         }
@@ -117,5 +99,66 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "FilterNBExclOverall",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ML_09_NaiveBayes"
+              }
+            },
+            "Property": "Class_Label"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "ML_09_NaiveBayes",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "t"
+                              }
+                            },
+                            "Property": "Class_Label"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'OVERALL_WEIGHTED'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

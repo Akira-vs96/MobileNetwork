@@ -1,0 +1,69 @@
+table Strat_Scenarios
+	lineageTag: a1b2c3d4-0001-0002-0003-000000000099
+
+	measure 'Scenario Forecast 2034 (GB/mo)' = AVERAGE(Strat_Scenarios[Forecast_GB_2034])
+		formatString: 0.00
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000101
+
+	measure 'Scenario Traffic 2034 (PB)' = AVERAGE(Strat_Scenarios[Annual_Traffic_PB_2034])
+		formatString: #,##0
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000102
+
+	column Scenario_Order
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000103
+		summarizeBy: none
+		sourceColumn: Scenario_Order
+
+	column Scenario_Name
+		dataType: string
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000104
+		summarizeBy: none
+		sourceColumn: Scenario_Name
+		sortByColumn: Scenario_Order
+
+	column Cov_5G_2034_Pct
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000105
+		summarizeBy: none
+		sourceColumn: Cov_5G_2034_Pct
+
+	column Cost_1GB_USD
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000106
+		summarizeBy: none
+		sourceColumn: Cost_1GB_USD
+
+	column Forecast_GB_2034
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000107
+		summarizeBy: none
+		sourceColumn: Forecast_GB_2034
+
+	column Annual_Traffic_PB_2034
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000108
+		summarizeBy: none
+		sourceColumn: Annual_Traffic_PB_2034
+
+	column Risk_Level
+		dataType: string
+		lineageTag: a1b2c3d4-0001-0002-0003-000000000109
+		summarizeBy: none
+		sourceColumn: Risk_Level
+
+	partition Strat_Scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pProjectDir & "\data\processed\scenarios_2034_kz.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Scenario_Order", Int64.Type}, {"Scenario_Name", type text}, {"Cov_5G_2034_Pct", Int64.Type}, {"Cost_1GB_USD", type number}, {"Forecast_GB_2034", type number}, {"Annual_Traffic_PB_2034", Int64.Type}, {"Risk_Level", type text}}, "en-US")
+				in
+				    ChangedType
+

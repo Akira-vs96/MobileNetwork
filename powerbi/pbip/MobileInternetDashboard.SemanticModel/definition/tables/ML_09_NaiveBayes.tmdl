@@ -5,11 +5,24 @@ table ML_09_NaiveBayes
 		formatString: 0.00%
 		lineageTag: 04596c47-e153-42a9-bedb-6232c0c6102e
 
+	measure 'NB Precision' = AVERAGE(ML_09_NaiveBayes[Precision])
+		formatString: 0.00
+		lineageTag: 04596c47-e153-42a9-bedb-6232c0c6102f
+
+	measure 'NB Recall' = AVERAGE(ML_09_NaiveBayes[Recall])
+		formatString: 0.00
+		lineageTag: 04596c47-e153-42a9-bedb-6232c0c61030
+
+	measure 'NB F1-Score' = AVERAGE(ML_09_NaiveBayes[F1_Score])
+		formatString: 0.00
+		lineageTag: 04596c47-e153-42a9-bedb-6232c0c61031
+
 	column Class_Label
 		dataType: string
 		lineageTag: 4743d608-26e1-4176-974b-2b9c4091c753
 		summarizeBy: none
 		sourceColumn: Class_Label
+		sortByColumn: Class_Order
 
 	column Model
 		dataType: string
@@ -52,13 +65,20 @@ table ML_09_NaiveBayes
 		summarizeBy: none
 		sourceColumn: Avg_Predicted_Confidence
 
+	column Class_Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 4743d608-26e1-4176-974b-2b9c4091c754
+		summarizeBy: none
+		sourceColumn: Class_Order
+
 	partition ML_09_NaiveBayes = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\09_naive_bayes_results.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(pProjectDir & "\output\ml_results\09_naive_bayes_results.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Class_Label", type text}, {"Model", type text}, {"Accuracy", type number}, {"Precision", type number}, {"Recall", type number}, {"F1_Score", type number}, {"Avg_Predicted_Confidence", type number}}, "en-US")
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Class_Label", type text}, {"Class_Order", Int64.Type}, {"Model", type text}, {"Accuracy", type number}, {"Precision", type number}, {"Recall", type number}, {"F1_Score", type number}, {"Avg_Predicted_Confidence", type number}}, "en-US")
 				in
 				    ChangedType
 

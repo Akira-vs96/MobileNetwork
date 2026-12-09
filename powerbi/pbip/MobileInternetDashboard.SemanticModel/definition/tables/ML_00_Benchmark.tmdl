@@ -59,7 +59,7 @@ table ML_00_Benchmark
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\00_models_benchmark.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(pProjectDir & "\output\ml_results\00_models_benchmark.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Method_Group", type text}, {"Model_Name", type text}, {"Target", type text}, {"Primary_Metric_Name", type text}, {"Primary_Metric_Value", type number}, {"Secondary_Metric_Name", type text}, {"Secondary_Metric_Value", type number}, {"Extra_Info", type text}}, "en-US")
 				in

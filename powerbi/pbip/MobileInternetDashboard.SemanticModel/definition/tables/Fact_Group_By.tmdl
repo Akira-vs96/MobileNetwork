@@ -102,7 +102,7 @@ table Fact_Group_By
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\group_by_region_year.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(pProjectDir & "\data\processed\group_by_region_year.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Region", type text}, {"Year", Int64.Type}, {"Countries", Int64.Type}, {"Population_Mln", type number}, {"Mobile_Internet_Users_Mln", type number}, {"Total_Traffic_PB", type number}, {"Avg_Traffic_Per_User_GB", type number}, {"Median_Traffic_Per_User_GB", type number}, {"Avg_Internet_Users_Pct", type number}, {"Avg_Mobile_Subs_per100", type number}, {"Avg_4G_5G_Coverage_Pct", type number}, {"Avg_Cost_Per_1GB_USD", type number}, {"Avg_GDP_per_capita_USD", type number}, {"Traffic_Share_Pct", type number}}, "en-US")
 				in

@@ -49,7 +49,7 @@ table Strat_Action_Plan
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\strategic_plan_kz.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(pProjectDir & "\data\processed\strategic_plan_kz.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Бағыт", type text}, {"Анықталған_мәселе_немесе_тәуекел", type text}, {"Ұсынылатын_шешім_іс_шара", type text}, {"Күтілетін_нәтиже_KPI", type text}, {"Мерзім", type text}, {"Басымдық", type text}}, "en-US")
 				in

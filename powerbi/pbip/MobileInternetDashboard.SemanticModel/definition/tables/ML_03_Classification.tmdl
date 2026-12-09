@@ -69,7 +69,7 @@ table ML_03_Classification
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\03_classification_results.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(pProjectDir & "\output\ml_results\03_classification_results.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Model", type text}, {"Accuracy", type number}, {"Precision_Weighted", type number}, {"Recall_Weighted", type number}, {"F1_Weighted", type number}, {"Train_Size", Int64.Type}, {"Test_Size", Int64.Type}}, "en-US")
 				in

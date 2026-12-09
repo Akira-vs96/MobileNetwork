@@ -23,10 +23,10 @@
                       "Entity": "ML_05_TimeSeries"
                     }
                   },
-                  "Property": "TS Actual GB"
+                  "Property": "TS Actual KAZ GB"
                 }
               },
-              "queryRef": "ML_05_TimeSeries.TS Actual GB"
+              "queryRef": "ML_05_TimeSeries.TS Actual KAZ GB"
             }
           ]
         }
@@ -46,7 +46,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Нақты трафик (ГБ/ай)'"
+                  "Value": "'ҚР нақты трафигі (орт., ГБ/ай)'"
                 }
               }
             }

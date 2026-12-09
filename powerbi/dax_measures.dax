@@ -1,5 +1,5 @@
 // ========================================================================================
-//  БИБЛИОТЕКА DAX-МЕР ДЛЯ POWER BI (64 МЕРЫ ПО 11 СТРАНИЦАМ ДАШБОРДА)
+//  БИБЛИОТЕКА DAX-МЕР ДЛЯ POWER BI (74 МЕРЫ ПО 11 СТРАНИЦАМ ДАШБОРДА)
 //  Проект: «Мобильді интернет тұтыну көлемінің өзгерісін талдау және болжау» (2006–2026)
 // ========================================================================================
 
@@ -170,6 +170,21 @@ CALCULATE(AVERAGE(ML_05_TimeSeries[ETS_Fitted_Or_Forecast]), ML_05_TimeSeries[Ye
 TS ARIMA 2034 KAZ (GB) =
 CALCULATE(AVERAGE(ML_05_TimeSeries[ARIMA_Fitted_Or_Forecast]), ML_05_TimeSeries[Year] = 2034, ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
 
+TS Actual KAZ GB =
+CALCULATE(AVERAGE(ML_05_TimeSeries[Actual_Avg_GB]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+
+TS ETS KAZ GB =
+CALCULATE(AVERAGE(ML_05_TimeSeries[ETS_Fitted_Or_Forecast]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+
+TS ARIMA KAZ GB =
+CALCULATE(AVERAGE(ML_05_TimeSeries[ARIMA_Fitted_Or_Forecast]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+
+TS Moving Avg 3Y KAZ =
+CALCULATE(AVERAGE(ML_05_TimeSeries[Moving_Avg_3Y]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+
+TS Validation MAPE KAZ (%) =
+CALCULATE(AVERAGE(ML_05_TimeSeries[Validation_MAPE_Pct]), ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+
 // ----------------------------------------------------------------------------------------
 // ТАБЛИЦА: ML_06_PCA — 3 мер
 // ----------------------------------------------------------------------------------------
@@ -213,10 +228,19 @@ MLP Test Accuracy =
 AVERAGE(ML_08_NeuralNet[Test_Accuracy])
 
 // ----------------------------------------------------------------------------------------
-// ТАБЛИЦА: ML_09_NaiveBayes — 1 мер
+// ТАБЛИЦА: ML_09_NaiveBayes — 4 меры
 // ----------------------------------------------------------------------------------------
 NB Overall Accuracy =
 CALCULATE(MAX(ML_09_NaiveBayes[Accuracy]), ML_09_NaiveBayes[Class_Label] = "OVERALL_WEIGHTED")
+
+NB Precision =
+AVERAGE(ML_09_NaiveBayes[Precision])
+
+NB Recall =
+AVERAGE(ML_09_NaiveBayes[Recall])
+
+NB F1-Score =
+AVERAGE(ML_09_NaiveBayes[F1_Score])
 
 // ----------------------------------------------------------------------------------------
 // ТАБЛИЦА: ML_10_kNN — 4 мер
@@ -241,3 +265,12 @@ COUNTROWS(Strat_Action_Plan)
 
 Solver 5G Budget ($M) =
 500
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: Strat_Scenarios — 2 меры
+// ----------------------------------------------------------------------------------------
+Scenario Forecast 2034 (GB/mo) =
+AVERAGE(Strat_Scenarios[Forecast_GB_2034])
+
+Scenario Traffic 2034 (PB) =
+AVERAGE(Strat_Scenarios[Annual_Traffic_PB_2034])

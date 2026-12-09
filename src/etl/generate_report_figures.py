@@ -35,11 +35,17 @@ def fig1_evolution():
     ax.plot(kz["Year"], kz["Avg_Traffic_Per_User_GB"], color=NAVY, lw=2.6, marker="o", ms=4, label="Қазақстан (KAZ), ГБ/ай")
     ax.plot(wld["Year"], wld["Avg_Traffic_Per_User_GB"], color=CYAN, lw=2.0, ls="-.", label="Әлемдік орташа, ГБ/ай")
 
+    y13 = float(kz.loc[kz["Year"] == 2013, "Avg_Traffic_Per_User_GB"].values[0])
+    y20 = float(kz.loc[kz["Year"] == 2020, "Avg_Traffic_Per_User_GB"].values[0])
+    y19 = float(kz.loc[kz["Year"] == 2019, "Avg_Traffic_Per_User_GB"].values[0])
+    yoy20 = (y20 / y19 - 1.0) * 100.0
+    y24 = float(kz.loc[kz["Year"] == 2024, "Avg_Traffic_Per_User_GB"].values[0])
+    y26 = float(kz.loc[kz["Year"] == 2026, "Avg_Traffic_Per_User_GB"].values[0])
     annots = [
-        (2013, 0.36, "2013 ж.\n4G іске қосу\n0,36 ГБ/ай", (-15, 28)),
-        (2020, 8.05, "2020 ж. COVID-19\n8,05 ГБ/ай (+46% YoY)", (-45, 30)),
-        (2024, 19.92, "2024 ж. 5G\n19,92 ГБ/ай", (-40, 28)),
-        (2026, 29.50, "2026 ж.\n29,50 ГБ/ай", (-42, -36)),
+        (2013, y13, f"2013 ж.\n4G іске қосу\n{y13:.2f} ГБ/ай".replace(".", ","), (-15, 28)),
+        (2020, y20, f"2020 ж. COVID-19\n{y20:.2f} ГБ/ай (+{yoy20:.0f}% YoY)".replace(".", ","), (-45, 30)),
+        (2024, y24, f"2024 ж. 5G\n{y24:.2f} ГБ/ай".replace(".", ","), (-40, 28)),
+        (2026, y26, f"2026 ж.\n{y26:.2f} ГБ/ай".replace(".", ","), (-42, -36)),
     ]
     for x, y, txt, off in annots:
         ax.scatter([x], [y], color=AMBER, edgecolor=NAVY, s=55, zorder=5)
@@ -133,11 +139,11 @@ def fig4_forecast():
     yrs = fc["Year"].values
     ets = fc["ETS_Fitted_Or_Forecast"].values
     ari = fc["ARIMA_Fitted_Or_Forecast"].values
-    lo = ets * 0.90
-    hi = ari * 1.10
+    lo = fc["ARIMA_CI_Lower"].values if "ARIMA_CI_Lower" in fc.columns else ets * 0.90
+    hi = fc["ARIMA_CI_Upper"].values if "ARIMA_CI_Upper" in fc.columns else ari * 1.10
 
     fig, ax = plt.subplots(figsize=(10.5, 3.6), facecolor="white")
-    ax.fill_between(yrs, lo, hi, color=CYAN, alpha=0.18, label="95% сенімділік дәлізі")
+    ax.fill_between(yrs, lo, hi, color=CYAN, alpha=0.18, label="95% сенімділік дәлізі (ARIMA)")
     ax.plot(yrs, ets, color=NAVY, lw=2.5, marker="o", label="Holt-Winters ETS болжамы")
     ax.plot(yrs, ari, color=EMERALD, lw=2.5, marker="s", ls="--", label="ARIMA(1,2,1) болжамы")
     for y, v in zip(yrs, ets):

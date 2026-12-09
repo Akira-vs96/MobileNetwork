@@ -36,7 +36,7 @@ table Dim_Country
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\clean_master_data.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(pProjectDir & "\data\processed\clean_master_data.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Sel = Table.SelectColumns(Promoted, {"Country_Code", "Country_Name", "Region", "Income_Group", "Is_CIS"}),
 				    Dedup = Table.Distinct(Sel, {"Country_Code"}),

@@ -20,6 +20,20 @@ table Dim_Calendar
 		summarizeBy: none
 		sourceColumn: Is_Forecast_Year
 
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ca79f336-a9e4-453b-9a9c-180a132beb80
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: a661da4a-5518-46cf-a02c-ebb79202bf17
+			defaultHierarchy: LocalDateTable_f0d0ba7b-fc89-4771-846e-6d2c04c41ef8.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition Dim_Calendar = m
 		mode: import
 		source =
@@ -27,7 +41,8 @@ table Dim_Calendar
 				    Years = List.Numbers(2006, 29, 1),
 				    ToTable = Table.FromList(Years, Splitter.SplitByNothing(), {"Year"}, null, ExtraValues.Error),
 				    Typed = Table.TransformColumnTypes(ToTable, {"Year", Int64.Type}),
-				    AddPeriod = Table.AddColumn(Typed, "Period", each if [Year] <= 2010 then "2006-2010 (3G)" else if [Year] <= 2015 then "2011-2015 (4G)" else if [Year] <= 2020 then "2016-2020 (COVID)" else if [Year] <= 2026 then "2021-2026 (5G)" else "2027-2034 (Forecast)", type text),
+				    AddDate = Table.AddColumn(Typed, "Date", each #date([Year], 1, 1), type date),
+				    AddPeriod = Table.AddColumn(AddDate, "Period", each if [Year] <= 2010 then "2006-2010 (3G)" else if [Year] <= 2015 then "2011-2015 (4G)" else if [Year] <= 2020 then "2016-2020 (COVID)" else if [Year] <= 2026 then "2021-2026 (5G)" else "2027-2034 (Forecast)", type text),
 				    AddFlag = Table.AddColumn(AddPeriod, "Is_Forecast_Year", each if [Year] > 2026 then "Forecast" else "Historical/Nowcast", type text)
 				in
 				    AddFlag

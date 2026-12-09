@@ -23,10 +23,10 @@
                       "Entity": "ML_05_TimeSeries"
                     }
                   },
-                  "Property": "TS Validation MAPE (%)"
+                  "Property": "TS Validation MAPE KAZ (%)"
                 }
               },
-              "queryRef": "ML_05_TimeSeries.TS Validation MAPE (%)"
+              "queryRef": "ML_05_TimeSeries.TS Validation MAPE KAZ (%)"
             }
           ]
         }
@@ -46,7 +46,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Валидация MAPE (%)'"
+                  "Value": "'Валидация MAPE ҚР (%)'"
                 }
               }
             }

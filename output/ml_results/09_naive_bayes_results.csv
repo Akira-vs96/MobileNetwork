@@ -1,0 +1,6 @@
+﻿Class_Label,Model,Accuracy,Precision,Recall,F1_Score,Avg_Predicted_Confidence
+OVERALL_WEIGHTED,GaussianNB,0.9141,0.9183,0.9141,0.9153,0.972
+High,GaussianNB,0.9141,0.858,0.8634,0.8607,0.8344
+Low,GaussianNB,0.9141,0.9922,0.9363,0.9634,0.9349
+Medium,GaussianNB,0.9141,0.8176,0.9085,0.8607,0.8939
+Ultra-High,GaussianNB,0.9141,0.8819,0.9137,0.8975,0.9038

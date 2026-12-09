@@ -1,0 +1,69 @@
+{
+  "started": "2026-11-29T19:35:51",
+  "sources": [
+    {
+      "indicator": "country_metadata",
+      "mode": "api",
+      "rows": 296
+    },
+    {
+      "indicator": "IT.CEL.SETS.P2",
+      "name": "Mobile cellular subscriptions (per 100 people)",
+      "mode": "api",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2?format=json&date=2006:2026",
+      "rows": 5220
+    },
+    {
+      "indicator": "IT.NET.USER.ZS",
+      "name": "Individuals using the Internet (% of population)",
+      "mode": "api",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&date=2006:2026",
+      "rows": 5220
+    },
+    {
+      "indicator": "NY.GDP.PCAP.CD",
+      "name": "GDP per capita (current US$)",
+      "mode": "api",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?format=json&date=2006:2026",
+      "rows": 5220
+    },
+    {
+      "indicator": "SP.POP.TOTL",
+      "name": "Population, total",
+      "mode": "api",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=2006:2026",
+      "rows": 5220
+    },
+    {
+      "indicator": "IT.NET.BBND.P2",
+      "name": "Fixed broadband subscriptions (per 100 people)",
+      "mode": "api",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?format=json&date=2006:2026",
+      "rows": 5220
+    },
+    {
+      "indicator": "SP.URB.TOTL.IN.ZS",
+      "name": "Urban population (% of total population)",
+      "mode": "api",
+      "source": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?format=json&date=2006:2026",
+      "rows": 5220
+    },
+    {
+      "indicator": "ITU traffic (synth)",
+      "file": "itu_mobile_traffic_synth.xlsx",
+      "rows": 4452,
+      "countries": 212
+    },
+    {
+      "indicator": "ITU network/tariff (synth)",
+      "file": "itu_network_tariff_breakdown.json",
+      "docs": 4452
+    },
+    {
+      "indicator": "BNS RK regions (synth)",
+      "file": "kz_regions_stat_gov_synth.xlsx/.pdf",
+      "rows": 420
+    }
+  ],
+  "finished": "2026-11-29T19:35:59"
+}

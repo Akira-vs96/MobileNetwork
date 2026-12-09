@@ -1,0 +1,243 @@
+// ========================================================================================
+//  БИБЛИОТЕКА DAX-МЕР ДЛЯ POWER BI (64 МЕРЫ ПО 11 СТРАНИЦАМ ДАШБОРДА)
+//  Проект: «Мобильді интернет тұтыну көлемінің өзгерісін талдау және болжау» (2006–2026)
+// ========================================================================================
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: Fact_Mobile_Usage — 21 мер
+// ----------------------------------------------------------------------------------------
+Total Traffic (PB) =
+SUM(Fact_Mobile_Usage[Mobile_Data_Traffic_PB])
+
+Total Traffic (EB) =
+DIVIDE([Total Traffic (PB)], 1000, 0)
+
+Avg Traffic Per User (GB/mo) =
+AVERAGE(Fact_Mobile_Usage[Avg_Traffic_Per_User_GB])
+
+Total Mobile Internet Users (Mln) =
+SUM(Fact_Mobile_Usage[Mobile_Internet_Users_Mln])
+
+Global Avg Cost per 1GB ($) =
+AVERAGE(Fact_Mobile_Usage[Cost_Per_1GB_USD])
+
+Global 4G/5G Coverage (%) =
+AVERAGE(Fact_Mobile_Usage[4G_5G_Coverage_Pct])
+
+Traffic YoY Growth (%) =
+VAR CurrYear = MAX(Dim_Calendar[Year])
+VAR CurrVal = [Total Traffic (PB)]
+VAR PrevVal = CALCULATE([Total Traffic (PB)], REMOVEFILTERS(Dim_Calendar), Dim_Calendar[Year] = CurrYear - 1)
+RETURN IF(NOT ISBLANK(PrevVal) && PrevVal > 0, DIVIDE(CurrVal - PrevVal, PrevVal), BLANK())
+
+Traffic CAGR 2006-2026 (%) =
+VAR ValStart = CALCULATE([Total Traffic (PB)], Dim_Calendar[Year] = 2006)
+VAR ValEnd = CALCULATE([Total Traffic (PB)], Dim_Calendar[Year] = 2026)
+RETURN IF(ValStart > 0 && ValEnd > 0, POWER(DIVIDE(ValEnd, ValStart), 1 / 20) - 1, BLANK())
+
+KAZ Traffic (PB) =
+CALCULATE([Total Traffic (PB)], Dim_Country[Country_Code] = "KAZ")
+
+KAZ Avg Traffic (GB/mo) =
+CALCULATE([Avg Traffic Per User (GB/mo)], Dim_Country[Country_Code] = "KAZ")
+
+KAZ Cost per 1GB ($) =
+CALCULATE([Global Avg Cost per 1GB ($)], Dim_Country[Country_Code] = "KAZ")
+
+KAZ Share in CIS Traffic (%) =
+DIVIDE([KAZ Traffic (PB)], CALCULATE([Total Traffic (PB)], Dim_Country[Is_CIS] = "CIS"), 0)
+
+Avg GDP per Capita ($) =
+AVERAGE(Fact_Mobile_Usage[GDP_per_capita_USD])
+
+Avg Internet Penetration (%) =
+AVERAGE(Fact_Mobile_Usage[Internet_Users_Pct])
+
+Avg Smartphone Penetration (%) =
+AVERAGE(Fact_Mobile_Usage[Smartphone_Penetration_Pct])
+
+Avg Download Speed (Mbps) =
+AVERAGE(Fact_Mobile_Usage[Avg_Download_Speed_Mbps])
+
+Avg 3G Coverage (%) =
+AVERAGE(Fact_Mobile_Usage[3G_Coverage_Pct])
+
+Avg 4G Coverage (%) =
+AVERAGE(Fact_Mobile_Usage[4G_Coverage_Pct])
+
+Avg 5G Coverage (%) =
+AVERAGE(Fact_Mobile_Usage[5G_Coverage_Pct])
+
+Countries With 5G Count =
+CALCULATE(DISTINCTCOUNT(Fact_Mobile_Usage[Country_Code]), Fact_Mobile_Usage[5G_Coverage_Pct] >= 5)
+
+Ultra-High Tier Share (%) =
+DIVIDE(CALCULATE(COUNTROWS(Fact_Mobile_Usage), Fact_Mobile_Usage[Consumption_Tier] = "Ultra-High"), COUNTROWS(Fact_Mobile_Usage), 0)
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_00_Benchmark — 1 мер
+// ----------------------------------------------------------------------------------------
+Benchmark Models Count =
+COUNTROWS(ML_00_Benchmark)
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_01_Regression — 6 мер
+// ----------------------------------------------------------------------------------------
+Reg Actual Traffic (PB) =
+AVERAGE(ML_01_Regression[Actual_Traffic_PB])
+
+Reg Predicted Traffic (PB) =
+AVERAGE(ML_01_Regression[Predicted_Traffic_PB])
+
+Reg Best R2 Score =
+MAX(ML_01_Regression[R2_Test])
+
+Reg Best R2 Log Score =
+MAX(ML_01_Regression[R2_Log_Test])
+
+Reg R2 (PB) =
+AVERAGE(ML_01_Regression[R2_Test])
+
+Reg R2 (Log) =
+AVERAGE(ML_01_Regression[R2_Log_Test])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_02_Clustering — 3 мер
+// ----------------------------------------------------------------------------------------
+Cluster Silhouette Score =
+MAX(ML_02_Clustering[Silhouette_Score])
+
+Cluster Countries Count =
+DISTINCTCOUNT(ML_02_Clustering[Country_Code])
+
+Cluster Avg Traffic (GB/mo) =
+AVERAGE(ML_02_Clustering[Avg_Traffic_Per_User_GB])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_03_Classification — 4 мер
+// ----------------------------------------------------------------------------------------
+Clf Best Accuracy =
+MAX(ML_03_Classification[Accuracy])
+
+Clf Best F1 Weighted =
+MAX(ML_03_Classification[F1_Weighted])
+
+Clf Accuracy =
+AVERAGE(ML_03_Classification[Accuracy])
+
+Clf F1 =
+AVERAGE(ML_03_Classification[F1_Weighted])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_03_ConfusionMatrix — 1 мер
+// ----------------------------------------------------------------------------------------
+CM Total Predictions =
+SUM(ML_03_ConfusionMatrix[Count])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_04_AssociationRules — 3 мер
+// ----------------------------------------------------------------------------------------
+Rules Total Count =
+COUNTROWS(ML_04_AssociationRules)
+
+Rules Max Lift =
+MAX(ML_04_AssociationRules[Lift])
+
+Rules Avg Confidence =
+AVERAGE(ML_04_AssociationRules[Confidence])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_05_TimeSeries — 7 мер
+// ----------------------------------------------------------------------------------------
+TS Actual GB =
+AVERAGE(ML_05_TimeSeries[Actual_Avg_GB])
+
+TS ETS Forecast GB =
+AVERAGE(ML_05_TimeSeries[ETS_Fitted_Or_Forecast])
+
+TS ARIMA Forecast GB =
+AVERAGE(ML_05_TimeSeries[ARIMA_Fitted_Or_Forecast])
+
+TS Moving Avg 3Y =
+AVERAGE(ML_05_TimeSeries[Moving_Avg_3Y])
+
+TS Validation MAPE (%) =
+AVERAGE(ML_05_TimeSeries[Validation_MAPE_Pct])
+
+TS ETS 2034 KAZ (GB) =
+CALCULATE(AVERAGE(ML_05_TimeSeries[ETS_Fitted_Or_Forecast]), ML_05_TimeSeries[Year] = 2034, ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+
+TS ARIMA 2034 KAZ (GB) =
+CALCULATE(AVERAGE(ML_05_TimeSeries[ARIMA_Fitted_Or_Forecast]), ML_05_TimeSeries[Year] = 2034, ML_05_TimeSeries[Scope] = "Kazakhstan (KAZ)")
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_06_PCA — 3 мер
+// ----------------------------------------------------------------------------------------
+PCA Variance Explained 2PC (%) =
+MAX(ML_06_PCA[Cumulative_Var_2PC_Pct])
+
+PCA Avg PC1 =
+AVERAGE(ML_06_PCA[PC1])
+
+PCA Avg PC2 =
+AVERAGE(ML_06_PCA[PC2])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_07_Anomalies — 4 мер
+// ----------------------------------------------------------------------------------------
+Anomalies Total Flagged =
+CALCULATE(COUNTROWS(ML_07_Anomalies), ML_07_Anomalies[Is_Anomaly_Any] = 1)
+
+Anomalies IsoForest Count =
+CALCULATE(COUNTROWS(ML_07_Anomalies), ML_07_Anomalies[Is_Anomaly_IsoForest] = 1)
+
+Anomalies Statistical Count =
+CALCULATE(COUNTROWS(ML_07_Anomalies), ML_07_Anomalies[Is_Anomaly_Stat] = 1)
+
+Anomaly Rate (%) =
+DIVIDE([Anomalies Total Flagged], COUNTROWS(ML_07_Anomalies), 0)
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_08_NeuralNet — 4 мер
+// ----------------------------------------------------------------------------------------
+MLP Final Test Accuracy =
+CALCULATE(MAX(ML_08_NeuralNet[Test_Accuracy]), ML_08_NeuralNet[Epoch] = 50)
+
+MLP Overfit Gap =
+CALCULATE(MAX(ML_08_NeuralNet[Overfit_Gap]), ML_08_NeuralNet[Epoch] = 50)
+
+MLP Train Accuracy =
+AVERAGE(ML_08_NeuralNet[Train_Accuracy])
+
+MLP Test Accuracy =
+AVERAGE(ML_08_NeuralNet[Test_Accuracy])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_09_NaiveBayes — 1 мер
+// ----------------------------------------------------------------------------------------
+NB Overall Accuracy =
+CALCULATE(MAX(ML_09_NaiveBayes[Accuracy]), ML_09_NaiveBayes[Class_Label] = "OVERALL_WEIGHTED")
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: ML_10_kNN — 4 мер
+// ----------------------------------------------------------------------------------------
+kNN Optimal k =
+CALCULATE(MAX(ML_10_kNN[k]), ML_10_kNN[Is_Optimal] = 1)
+
+kNN Best Accuracy =
+MAX(ML_10_kNN[Accuracy])
+
+kNN Accuracy =
+AVERAGE(ML_10_kNN[Accuracy])
+
+kNN F1 =
+AVERAGE(ML_10_kNN[F1_Weighted])
+
+// ----------------------------------------------------------------------------------------
+// ТАБЛИЦА: Strat_Action_Plan — 2 мер
+// ----------------------------------------------------------------------------------------
+Strat Initiatives Count =
+COUNTROWS(Strat_Action_Plan)
+
+Solver 5G Budget ($M) =
+500

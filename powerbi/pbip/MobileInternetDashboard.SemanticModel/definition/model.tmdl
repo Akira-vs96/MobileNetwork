@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Dim_Calendar","Dim_Country","Dim_Region","Fact_Mobile_Usage","Fact_Group_By","ML_00_Benchmark","ML_01_Regression","ML_02_Clustering","ML_03_Classification","ML_03_ConfusionMatrix","ML_04_AssociationRules","ML_05_TimeSeries","ML_06_PCA","ML_07_Anomalies","ML_08_NeuralNet","ML_09_NaiveBayes","ML_10_kNN","Strat_Action_Plan"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Calendar
+ref table Dim_Country
+ref table Dim_Region
+ref table Fact_Mobile_Usage
+ref table Fact_Group_By
+ref table ML_00_Benchmark
+ref table ML_01_Regression
+ref table ML_02_Clustering
+ref table ML_03_Classification
+ref table ML_03_ConfusionMatrix
+ref table ML_04_AssociationRules
+ref table ML_05_TimeSeries
+ref table ML_06_PCA
+ref table ML_07_Anomalies
+ref table ML_08_NeuralNet
+ref table ML_09_NaiveBayes
+ref table ML_10_kNN
+ref table Strat_Action_Plan
+
+ref cultureInfo en-US
+

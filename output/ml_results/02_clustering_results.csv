@@ -1,0 +1,206 @@
+﻿Country_Code,Country_Name,Region,Income_Group,Year,Cluster_ID,Cluster_Name,Silhouette_Score,Avg_Traffic_Per_User_GB,Mobile_Data_Traffic_PB,GDP_per_capita_USD,Internet_Users_Pct,4G_5G_Coverage_Pct,5G_Coverage_Pct,Cost_Per_1GB_USD,Smartphone_Penetration_Pct
+CYM,Cayman Islands,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,68.0735,53.7682,104292.901,81.068,98.4,74.36,1.667,96.0
+IRL,Ireland,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,61.4016,3637.9122,112894.953,97.188,89.52,81.62,1.934,96.0
+GRL,Greenland,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,50.0735,24.0067,58498.971,69.482,98.77,93.12,1.434,96.0
+ISL,Iceland,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,48.4481,207.7739,85863.148,98.209,95.19,63.33,1.079,96.0
+HRV,Croatia,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,48.0095,1753.8502,24049.944,83.632,97.38,73.21,0.901,96.0
+MCO,Monaco,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,47.5524,20.5564,288001.575,99.045,98.94,59.27,2.732,96.0
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,47.4713,5880.6257,50273.513,100.0,92.55,65.07,0.829,96.0
+CHE,Switzerland,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,46.944,4649.5295,107702.066,97.344,96.58,89.96,1.209,96.0
+JPN,Japan,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,46.286,55458.5139,33797.101,85.542,97.85,77.85,0.703,96.0
+SGP,Singapore,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,45.9365,2956.9535,94896.562,94.378,99.24,57.97,1.523,96.0
+NZL,New Zealand,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,43.2967,2420.014,49432.363,93.519,93.59,80.4,0.795,96.0
+SYC,Seychelles,Sub-Saharan Africa,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,42.9167,51.6737,18364.526,87.818,92.74,78.65,0.599,96.0
+GBR,United Kingdom,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,42.505,31764.1291,53341.313,95.472,95.19,83.32,1.416,96.0
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,41.5336,16531.5838,35527.786,100.0,92.33,77.24,1.629,96.0
+POL,Poland,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,41.0123,15006.4408,25103.566,88.585,97.93,72.33,1.109,96.0
+LIE,Liechtenstein,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,40.9764,18.4015,220167.225,98.264,91.31,67.21,1.986,96.0
+BMU,Bermuda,North America,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,40.4483,29.4789,142250.433,98.37,96.41,83.51,1.622,96.0
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,40.2597,721.1754,29717.142,100.0,97.51,66.16,1.512,96.0
+SVK,Slovak Republic,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,40.1601,2209.8532,25992.675,89.825,88.71,70.78,0.548,96.0
+MAC,"Macao SAR, China",East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,40.0261,279.068,72004.744,89.826,95.86,90.63,1.041,96.0
+FRO,Faroe Islands,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,39.4307,24.2931,74175.278,97.582,92.04,76.13,1.301,96.0
+USA,United States,North America,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,38.3166,139379.478,86169.664,94.694,96.84,83.92,0.948,96.0
+SVN,Slovenia,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,38.13,831.8291,34301.032,90.764,90.93,68.93,0.805,96.0
+CZE,Czechia,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,37.9995,4105.3447,31827.755,87.688,91.6,75.61,1.012,96.0
+LUX,Luxembourg,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,37.9452,286.6444,137781.682,98.761,98.56,70.0,1.081,96.0
+NLD,Netherlands,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,37.8003,7454.5124,67465.321,97.007,94.1,64.38,1.047,96.0
+AUT,Austria,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,37.1694,3658.4382,58268.879,94.92,92.03,68.67,1.049,96.0
+PRI,Puerto Rico (US),Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,37.1631,1243.0275,39353.224,87.292,98.96,66.39,0.956,96.0
+NOR,Norway,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,37.1319,2314.3111,89888.954,99.0,91.33,85.48,1.407,96.0
+CYP,Cyprus,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,36.9854,508.5566,38674.312,89.601,98.68,64.04,0.845,96.0
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,36.3611,2959.787,54274.755,95.755,95.0,79.64,1.181,96.0
+PRT,Portugal,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,36.0566,3855.1285,29328.307,88.487,95.79,93.12,0.731,96.0
+DEU,Germany,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,35.5872,31396.7569,56103.732,93.5,91.77,80.38,1.501,96.0
+ABW,Aruba,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,35.5857,43.3327,38590.565,97.17,96.81,71.7,0.861,96.0
+DNK,Denmark,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,35.3091,2378.8773,71026.483,99.769,96.91,84.89,1.274,96.0
+BRB,Barbados,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,35.1202,78.8652,26897.2,70.365,98.06,79.32,0.778,96.0
+SMR,San Marino,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,35.0675,13.1051,59871.329,97.352,96.32,67.35,0.936,96.0
+FIN,Finland,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,34.5236,2054.483,53155.545,93.724,93.12,93.12,1.156,96.0
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,34.141,1081.2395,75685.087,98.085,94.99,71.95,1.906,96.0
+CAN,Canada,North America,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,33.1534,14582.9203,55015.707,94.353,96.21,60.42,1.071,96.0
+ATG,Antigua and Barbuda,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,33.0721,25.4834,23059.833,72.73,98.2,57.59,1.32,96.0
+PLW,Palau,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,32.7313,6.4782,18169.077,83.925,98.76,60.24,0.674,96.0
+LTU,Lithuania,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,32.2218,937.498,29603.777,89.161,84.74,84.74,0.89,96.0
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,31.6384,1746.1272,32855.721,99.747,91.85,61.94,0.92,96.0
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,31.4227,1786.0089,20285.227,95.252,98.64,81.41,0.89,96.0
+ITA,Italy,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,31.3884,18652.8079,40429.622,89.221,97.21,61.08,0.914,96.0
+CUW,Curacao,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,31.3489,54.6885,22832.895,68.127,97.73,77.73,0.836,96.0
+BEL,Belgium,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,31.1718,3999.978,56581.938,95.776,98.57,78.67,1.157,96.0
+LVA,Latvia,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,30.6484,599.0595,23578.966,92.708,91.05,78.27,0.855,96.0
+BRN,Brunei Darussalam,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,29.9116,150.5857,33153.474,96.298,89.76,70.31,0.727,96.0
+NCL,New Caledonia,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,29.8543,98.509,29213.192,82.006,89.44,84.74,1.401,96.0
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,29.8218,2971.7904,54216.522,88.182,98.86,76.13,1.17,96.0
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,29.4317,177.5412,44023.634,93.86,96.27,57.92,0.635,96.0
+AUS,Australia,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,29.043,8578.0846,64609.987,96.131,90.41,77.84,1.101,96.0
+KNA,St. Kitts and Nevis,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,28.9822,11.7928,23960.653,76.884,98.13,56.45,0.808,96.0
+VIR,Virgin Islands (U.S.),Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,28.9068,31.0497,44320.909,64.377,99.02,63.46,0.77,96.0
+GUY,Guyana,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,28.6889,223.5879,29675.25,83.001,98.63,89.76,0.832,96.0
+NRU,Naoero,East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,28.1951,3.1592,14048.164,83.012,95.72,84.39,0.986,96.0
+GRC,Greece,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,28.0252,2842.2383,24626.148,86.27,98.21,54.98,0.956,96.0
+KOR,"Korea, Rep.",East Asia & Pacific,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,28.0017,16027.7968,36238.64,97.896,98.56,88.2,1.175,96.0
+URY,Uruguay,Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,27.919,982.6862,24308.495,91.991,95.98,76.91,0.766,96.0
+EST,Estonia,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,26.8107,383.4299,31428.355,92.238,93.49,66.09,1.378,96.0
+ESP,Spain,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,25.821,13646.0026,35326.768,95.757,97.82,77.03,1.628,96.0
+FRA,France,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,24.8547,17065.9706,46103.084,88.654,90.79,79.14,1.487,96.0
+AND,Andorra,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,24.1923,21.1412,49357.437,94.398,95.03,75.35,0.771,96.0
+SWE,Sweden,Europe & Central Asia,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,20.7543,2367.6353,57222.71,95.529,98.56,78.48,1.431,96.0
+BHS,"Bahamas, The",Latin America & Caribbean,High income,2024,3,Cluster 3: Ultra-Digital 5G Leaders,0.3839,16.6779,69.9216,39455.447,92.473,99.16,73.56,1.39,96.0
+PYF,French Polynesia,East Asia & Pacific,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,29.3822,88.9443,22439.884,72.704,93.49,61.15,0.757,96.0
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,29.0481,368.9575,18733.411,82.16,90.3,69.68,0.673,96.0
+HUN,Hungary,Europe & Central Asia,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,28.6704,2904.6705,23305.448,93.779,93.57,51.11,0.648,96.0
+PAN,Panama,Latin America & Caribbean,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,28.287,1050.1882,19161.219,72.771,97.18,79.5,0.835,96.0
+ROU,Romania,Europe & Central Asia,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,27.2177,5348.3472,20080.21,91.29,98.75,58.29,0.634,96.0
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,25.5005,3193.5495,6150.895,60.221,94.57,40.05,0.534,96.0
+THA,Thailand,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,24.8783,18304.5628,7386.636,90.867,85.12,36.66,0.587,96.0
+CRI,Costa Rica,Latin America & Caribbean,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,24.4661,1236.0859,18853.283,87.17,90.25,83.96,0.681,96.0
+MEX,Mexico,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,23.6485,29062.8036,13988.042,83.122,95.47,32.33,0.567,96.0
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,22.7611,2840.8593,5073.921,95.622,92.09,37.93,0.402,96.0
+COL,Colombia,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,21.6065,10243.6804,7951.086,79.345,90.34,23.76,0.778,96.0
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,21.4067,1367.129,6456.607,81.578,91.34,26.46,0.563,96.0
+MYS,Malaysia,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,21.3416,8403.9425,11874.427,98.021,92.82,32.38,0.84,96.0
+BGR,Bulgaria,Europe & Central Asia,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,21.3138,1278.7377,17596.917,82.439,98.53,85.1,0.67,96.0
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,21.2184,1122.3059,4473.271,80.634,78.56,6.99,0.526,96.0
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,21.1358,8654.5461,5752.991,77.418,87.19,32.31,0.463,96.0
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,21.1334,650.5107,9397.909,86.101,89.25,15.75,0.429,96.0
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,20.9869,404.8942,9291.857,93.6,88.29,36.44,1.108,96.0
+UKR,Ukraine,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,20.8249,7346.7269,5391.623,82.475,90.62,15.42,0.551,96.0
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,20.7718,2165.5114,7294.643,90.44,84.43,27.54,0.788,96.0
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,20.6986,8772.4861,6073.61,81.475,82.87,30.42,0.528,96.0
+GRD,Grenada,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,20.3841,18.9387,11528.922,70.162,87.89,37.48,0.872,96.0
+LCA,St. Lucia,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,20.1782,27.9485,14493.658,68.205,87.68,7.65,0.875,96.0
+GNQ,Equatorial Guinea,Sub-Saharan Africa,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.9686,270.2665,7003.581,63.299,83.77,0.0,1.267,96.0
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.9222,4328.7391,14154.632,93.392,88.82,20.46,0.718,96.0
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.8941,17.2305,11501.227,76.19,90.89,15.61,1.016,96.0
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.6963,203.2272,11990.936,73.308,88.44,45.69,0.809,96.0
+SRB,Serbia,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.6485,1282.1601,13677.779,87.691,91.39,34.81,0.848,96.0
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.5258,11064.3527,6267.187,78.358,86.77,40.03,0.521,96.0
+RUS,Russian Federation,Europe & Central Asia,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.524,29905.5544,14961.897,94.365,97.81,0.0,0.725,96.0
+MDA,Moldova,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.306,405.4092,7578.902,77.369,88.13,27.12,0.782,96.0
+CHN,China,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.1671,280707.3145,13293.116,92.0,81.6,33.54,1.053,96.0
+TUR,Turkiye,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.1253,16133.528,15892.716,87.308,89.13,0.0,0.972,96.0
+ARM,Armenia,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.1142,532.8527,8556.214,81.339,88.9,16.21,0.772,96.0
+MNE,Montenegro,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.0913,119.5395,13270.182,88.883,94.75,29.19,1.085,96.0
+ALB,Albania,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.0634,439.6112,11374.009,85.864,85.98,31.8,0.761,96.0
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,19.0293,311.4502,7649.817,57.46,83.33,35.55,0.837,96.0
+LKA,Sri Lanka,South Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,18.673,2524.0379,4545.36,54.59,89.87,18.16,0.638,96.0
+PER,Peru,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,18.6484,5908.6178,8526.297,81.957,95.12,40.31,0.672,96.0
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,18.5599,2074.6895,4421.166,79.705,72.51,0.0,0.533,96.0
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,17.5393,2773.3931,6826.529,77.173,90.27,21.05,0.416,96.0
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,17.4562,2050.9843,10875.662,91.002,86.8,37.1,0.859,96.0
+MDV,Maldives,South Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,17.4515,88.7057,13379.351,85.24,89.14,0.0,0.531,96.0
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,17.229,1177.4864,6569.164,81.954,93.04,14.51,0.389,96.0
+GEO,Georgia,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,17.1555,619.2381,8967.675,83.799,87.61,14.5,0.484,96.0
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,17.095,15092.8792,5190.17,85.34,90.28,23.48,0.443,96.0
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,16.8362,4.7079,7590.284,65.916,90.02,47.65,0.833,96.0
+SLV,El Salvador,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,16.1829,770.3801,5503.103,66.478,89.37,39.23,0.522,96.0
+BRA,Brazil,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,16.076,32522.5737,10310.549,84.463,93.92,26.39,0.912,96.0
+CPV,Cabo Verde,Sub-Saharan Africa,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,15.4013,68.2568,5170.205,74.735,84.08,35.79,0.616,96.0
+CUB,Cuba,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,15.0419,1315.0713,9605.279,70.477,82.82,0.0,0.515,96.0
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,14.8111,5446.1507,3337.455,89.506,81.87,15.76,0.273,96.0
+CHL,Chile,Latin America & Caribbean,High income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,14.7528,3149.0976,16658.965,95.59,93.62,70.68,1.087,96.0
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,14.7084,289.9439,8230.043,68.721,87.28,29.72,0.674,96.0
+BTN,Bhutan,South Asia,Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,14.6647,119.7036,4228.051,91.277,70.12,0.0,0.387,96.0
+TON,Tonga,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,14.6482,11.6274,6215.39,67.442,87.62,35.15,0.508,96.0
+DMA,Dominica,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,14.0481,8.6214,10405.279,82.047,85.04,21.76,0.522,96.0
+IDN,Indonesia,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,13.9879,32606.9657,4925.436,72.781,91.51,0.0,0.655,96.0
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,13.6326,5349.2206,4153.194,91.2,71.08,10.27,0.549,96.0
+FJI,Fiji,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,13.5269,106.0403,6425.742,74.705,86.21,25.57,0.766,96.0
+VEN,"Venezuela, RB",Latin America & Caribbean,Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,13.245,3259.3924,4244.457,76.679,76.92,0.0,0.698,96.0
+BLZ,Belize,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,12.8598,48.4812,7681.244,80.006,83.39,0.0,0.592,96.0
+SUR,Suriname,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,12.853,85.1942,6961.79,87.4,95.44,0.0,0.572,96.0
+MNG,Mongolia,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,12.7629,432.6502,6750.63,85.123,95.46,33.5,0.656,96.0
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,12.7585,1353.8277,4187.641,76.5,77.13,0.0,0.373,96.0
+PHL,Philippines,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,11.8875,10465.1297,3985.295,67.263,94.11,15.87,0.58,96.0
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,11.8726,11399.1915,4716.66,84.15,88.75,13.99,0.469,96.0
+ARG,Argentina,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,11.7999,5462.5756,13969.784,89.667,82.68,23.72,0.936,96.0
+KIR,Kiribati,East Asia & Pacific,Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,11.4139,15.5151,2550.984,89.44,70.42,0.0,0.33,96.0
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,11.2393,602.0871,3028.255,86.638,70.48,0.0,0.414,96.0
+BLR,Belarus,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,11.1851,1087.8677,8605.61,94.262,84.3,15.74,0.442,96.0
+XKX,Kosovo,Europe & Central Asia,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,10.6298,189.5619,7026.699,89.443,91.21,0.0,0.485,96.0
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,9.5935,720.3718,2514.811,92.029,77.65,0.0,0.434,96.0
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,2024,2,Cluster 2: Mature High-Traffic Markets,0.3839,9.2336,266.8912,7753.812,90.109,87.79,24.98,0.733,96.0
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,24.3634,1626.5228,1362.026,55.793,76.6,11.6,0.41,95.6
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,21.3118,2678.2232,1738.732,60.118,74.99,0.0,0.341,95.82
+WSM,Samoa,East Asia & Pacific,Upper middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,18.3263,21.4791,5392.878,21.2,87.78,17.58,0.422,96.0
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,16.4978,791.4687,2847.876,61.396,80.13,0.0,0.638,96.0
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,16.1871,1.0227,5883.503,35.2,77.36,22.82,0.418,96.0
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,16.181,491.7273,5904.258,17.99,93.8,22.56,0.457,96.0
+BGD,Bangladesh,South Asia,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,15.0886,15806.2715,2593.416,53.422,86.05,0.0,0.392,96.0
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,14.5411,322.9538,4501.848,64.875,67.43,0.0,0.525,96.0
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,14.0919,27.731,3959.877,22.351,71.32,0.0,0.472,96.0
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,13.976,22715.6488,1479.478,57.253,67.55,0.0,0.273,95.68
+MMR,Myanmar,East Asia & Pacific,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,13.2558,5606.895,1359.05,45.448,79.98,0.0,0.249,95.59
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,12.9999,1943.2998,2727.894,41.432,73.18,0.0,0.317,96.0
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,12.3505,3467.253,2419.252,72.176,75.51,8.68,0.221,96.0
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,12.1666,6.1479,4251.691,39.524,87.49,0.0,0.519,96.0
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,11.9469,1818.4573,1830.008,46.259,75.31,0.0,0.225,95.87
+IND,India,South Asia,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,11.3989,121353.2775,2591.992,64.943,72.39,26.21,0.347,96.0
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,11.3855,632.1182,1694.954,33.305,72.12,0.0,0.34,95.8
+HTI,Haiti,Latin America & Caribbean,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,11.1948,712.6545,2060.356,47.861,76.6,0.0,0.414,95.97
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,11.0819,12005.9685,1084.16,41.211,78.44,0.0,0.29,95.36
+STP,Sao Tome and Principe,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,10.9871,17.2848,3502.618,59.118,71.87,0.0,0.469,96.0
+COG,"Congo, Rep.",Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,10.8588,367.1237,2482.249,47.252,76.32,0.0,0.339,96.0
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,10.6765,239.996,2912.491,18.812,74.26,10.98,0.319,96.0
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,10.393,89.6116,3552.723,65.299,71.96,0.0,0.384,96.0
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,10.2274,2468.7169,1192.607,31.162,71.65,0.0,0.164,95.46
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,9.8193,565.397,2123.979,65.593,70.75,0.0,0.354,95.99
+TGO,Togo,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,9.7708,366.4099,1266.088,39.483,74.63,0.0,0.37,95.52
+HND,Honduras,Latin America & Caribbean,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,9.7081,696.0886,3415.96,58.623,74.84,0.0,0.298,96.0
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,9.5834,256.2342,2104.543,45.779,68.39,12.02,0.516,95.99
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,9.4214,83.8765,3909.559,63.403,72.43,0.0,0.318,96.0
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,9.3974,9236.3873,3338.474,74.648,71.65,0.0,0.629,96.0
+KHM,Cambodia,East Asia & Pacific,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,9.1175,1244.1873,2627.88,68.475,65.94,0.0,0.492,96.0
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,8.9532,368.7153,1187.109,17.101,68.9,5.91,0.293,95.46
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,8.6049,1918.917,2133.462,34.976,76.35,10.4,0.413,96.0
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,8.0126,21.5366,1933.555,29.041,83.24,0.0,0.28,95.91
+COM,Comoros,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,7.9649,25.3594,1857.871,32.518,74.94,0.0,0.524,95.88
+AGO,Angola,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,7.67,1336.3598,2720.819,40.705,67.91,0.0,0.578,96.0
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,7.2357,566.2838,2496.155,41.643,73.95,1.97,0.464,96.0
+NPL,Nepal,South Asia,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,7.165,1111.8638,1460.282,46.322,75.1,0.0,0.298,95.66
+BEN,Benin,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,6.8247,378.9759,1485.38,33.984,77.85,12.95,0.331,95.68
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,6.6398,90.8243,1023.042,51.797,69.25,5.64,0.256,95.3
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,2024,1,Cluster 1: Developing 4G Markets,0.3839,6.387,41.8053,1331.971,35.042,76.58,0.0,0.416,95.57
+RWA,Rwanda,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,14.487,739.7814,1059.937,31.703,54.12,0.0,0.351,95.34
+MWI,Malawi,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,11.3962,528.6959,522.365,18.962,49.98,0.0,0.181,94.46
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,8.7152,2116.8619,692.888,19.674,53.83,0.0,0.192,94.84
+MOZ,Mozambique,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,8.4683,680.153,656.976,20.527,50.95,0.0,0.271,94.77
+SDN,Sudan,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,8.2072,3579.3045,984.608,18.6,38.36,0.0,0.438,95.26
+GNB,Guinea-Bissau,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,7.2039,53.3522,998.376,29.777,48.91,0.0,0.3,95.27
+UGA,Uganda,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,6.9681,352.4023,1077.913,8.95,45.37,0.0,0.304,95.36
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,6.905,169.2566,806.655,25.105,50.38,0.0,0.649,95.03
+TCD,Chad,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,6.858,198.6001,980.668,12.627,48.43,0.0,0.304,95.25
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,6.523,100.6742,871.34,49.494,39.94,0.0,0.302,95.12
+NER,Niger,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,6.1674,293.0465,729.857,15.558,48.74,0.0,0.218,94.91
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,6.104,458.8259,982.493,28.253,38.02,0.0,0.171,95.26
+CAF,Central African Republic,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,6.0087,49.8765,516.161,13.783,47.11,0.0,0.199,94.45
+LBR,Liberia,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,5.9428,121.4749,851.498,32.234,45.07,0.0,0.24,95.09
+MLI,Mali,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,5.7782,588.1007,1093.252,36.801,42.62,0.0,0.3,95.37
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,5.4687,604.0798,1056.783,33.77,43.25,0.0,0.215,95.34
+ETH,Ethiopia,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,5.4552,1785.8752,1133.883,21.941,35.24,0.0,0.265,95.41
+MDG,Madagascar,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,5.3292,359.4749,550.379,18.678,51.05,0.0,0.189,94.54
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,4.7769,286.6449,629.539,27.94,43.83,0.0,0.214,94.72
+SSD,South Sudan,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,4.0823,59.2507,1080.147,6.671,37.01,0.0,0.25,95.07
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,3.8224,140.9126,633.887,17.491,47.82,0.0,0.119,92.75
+BDI,Burundi,Sub-Saharan Africa,Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,3.6722,50.1001,216.232,8.596,45.5,0.0,0.161,92.98
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,2024,0,Cluster 0: Emerging Mobile Markets,0.3839,3.2713,253.6974,416.871,16.095,44.26,0.0,0.206,94.13

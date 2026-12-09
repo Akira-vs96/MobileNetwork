@@ -1,0 +1,64 @@
+table ML_09_NaiveBayes
+	lineageTag: f2e1f470-3bef-4420-aa57-6fe5133a5c95
+
+	measure 'NB Overall Accuracy' = CALCULATE(MAX(ML_09_NaiveBayes[Accuracy]), ML_09_NaiveBayes[Class_Label] = "OVERALL_WEIGHTED")
+		formatString: 0.00%
+		lineageTag: 04596c47-e153-42a9-bedb-6232c0c6102e
+
+	column Class_Label
+		dataType: string
+		lineageTag: 4743d608-26e1-4176-974b-2b9c4091c753
+		summarizeBy: none
+		sourceColumn: Class_Label
+
+	column Model
+		dataType: string
+		lineageTag: 7b6c4ea1-0e89-4c8d-aa11-41dd4206fccd
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Accuracy
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 69e44e56-d816-4670-99db-1552e838cb8a
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	column Precision
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8880e967-97e1-47fc-9543-4e21f764cd2b
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d447c3b8-a88f-4813-a5ed-fdefacad29a3
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column F1_Score
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3b1ddbc3-95ea-46eb-b4c9-69c28c29f08f
+		summarizeBy: none
+		sourceColumn: F1_Score
+
+	column Avg_Predicted_Confidence
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 48aac804-0fdd-4031-822d-9d1a916ac66a
+		summarizeBy: none
+		sourceColumn: Avg_Predicted_Confidence
+
+	partition ML_09_NaiveBayes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\09_naive_bayes_results.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Class_Label", type text}, {"Model", type text}, {"Accuracy", type number}, {"Precision", type number}, {"Recall", type number}, {"F1_Score", type number}, {"Avg_Predicted_Confidence", type number}}, "en-US")
+				in
+				    ChangedType
+

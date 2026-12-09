@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "022e5c4d9b924770929c",
+  "position": {
+    "x": 20,
+    "y": 145,
+    "z": 4000,
+    "height": 550,
+    "width": 610,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Calendar"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "Dim_Calendar.Year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Mobile_Usage"
+                    }
+                  },
+                  "Property": "Avg 3G Coverage (%)"
+                }
+              },
+              "queryRef": "Fact_Mobile_Usage.Avg 3G Coverage (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Mobile_Usage"
+                    }
+                  },
+                  "Property": "Avg 4G Coverage (%)"
+                }
+              },
+              "queryRef": "Fact_Mobile_Usage.Avg 4G Coverage (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Mobile_Usage"
+                    }
+                  },
+                  "Property": "Avg 5G Coverage (%)"
+                }
+              },
+              "queryRef": "Fact_Mobile_Usage.Avg 5G Coverage (%)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3G / 4G / 5G желілерінің таралу S-қисықтары (2006–2026)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,355 @@
+table Fact_Mobile_Usage
+	lineageTag: 06643cdd-d795-4253-9e94-303e75ad88f7
+
+	measure 'Total Traffic (PB)' = SUM(Fact_Mobile_Usage[Mobile_Data_Traffic_PB])
+		formatString: #,##0.0
+		lineageTag: 40c7ef24-6d99-4d5c-8419-192436175fc4
+
+	measure 'Total Traffic (EB)' = DIVIDE([Total Traffic (PB)], 1000, 0)
+		formatString: #,##0.00
+		lineageTag: bb733785-cfb4-4743-bc7e-43ac4aaee6ce
+
+	measure 'Avg Traffic Per User (GB/mo)' = AVERAGE(Fact_Mobile_Usage[Avg_Traffic_Per_User_GB])
+		formatString: #,##0.00
+		lineageTag: e65b364d-b9a2-4101-a5a1-72f85a019c55
+
+	measure 'Total Mobile Internet Users (Mln)' = SUM(Fact_Mobile_Usage[Mobile_Internet_Users_Mln])
+		formatString: #,##0.0
+		lineageTag: 3646127f-0243-4f16-bdf3-07f24dd21095
+
+	measure 'Global Avg Cost per 1GB ($)' = AVERAGE(Fact_Mobile_Usage[Cost_Per_1GB_USD])
+		formatString: $#,##0.00
+		lineageTag: 7cd928af-3886-4562-b9c6-80963ad0122c
+
+	measure 'Global 4G/5G Coverage (%)' = AVERAGE(Fact_Mobile_Usage[4G_5G_Coverage_Pct])
+		formatString: 0.00
+		lineageTag: f8b1cd31-bf0b-4846-8589-6a52e52bca75
+
+	measure 'Traffic YoY Growth (%)' =
+			VAR CurrYear = MAX(Dim_Calendar[Year])
+			VAR CurrVal = [Total Traffic (PB)]
+			VAR PrevVal = CALCULATE([Total Traffic (PB)], REMOVEFILTERS(Dim_Calendar), Dim_Calendar[Year] = CurrYear - 1)
+			RETURN IF(NOT ISBLANK(PrevVal) && PrevVal > 0, DIVIDE(CurrVal - PrevVal, PrevVal), BLANK())
+		formatString: 0.0%
+		lineageTag: 6af34401-95aa-469c-974e-cbdb712edd9f
+
+	measure 'Traffic CAGR 2006-2026 (%)' =
+			VAR ValStart = CALCULATE([Total Traffic (PB)], Dim_Calendar[Year] = 2006)
+			VAR ValEnd = CALCULATE([Total Traffic (PB)], Dim_Calendar[Year] = 2026)
+			RETURN IF(ValStart > 0 && ValEnd > 0, POWER(DIVIDE(ValEnd, ValStart), 1 / 20) - 1, BLANK())
+		formatString: 0.0%
+		lineageTag: afd6c071-80be-4ab8-978d-11372cba00e0
+
+	measure 'KAZ Traffic (PB)' = CALCULATE([Total Traffic (PB)], Dim_Country[Country_Code] = "KAZ")
+		formatString: #,##0.0
+		lineageTag: 35989c63-0330-4acd-a17f-80f7b67bf799
+
+	measure 'KAZ Avg Traffic (GB/mo)' = CALCULATE([Avg Traffic Per User (GB/mo)], Dim_Country[Country_Code] = "KAZ")
+		formatString: 0.00
+		lineageTag: 5c4a384b-5d03-4d3a-8205-310bec5f263e
+
+	measure 'KAZ Cost per 1GB ($)' = CALCULATE([Global Avg Cost per 1GB ($)], Dim_Country[Country_Code] = "KAZ")
+		formatString: $#,##0.00
+		lineageTag: 6d90050f-1990-4e15-831d-6004e055f5ee
+
+	measure 'KAZ Share in CIS Traffic (%)' = DIVIDE([KAZ Traffic (PB)], CALCULATE([Total Traffic (PB)], Dim_Country[Is_CIS] = "CIS"), 0)
+		formatString: 0.0%
+		lineageTag: 74aa9a9f-7770-4a3a-b4bd-6c0caaeef553
+
+	measure 'Avg GDP per Capita ($)' = AVERAGE(Fact_Mobile_Usage[GDP_per_capita_USD])
+		formatString: $#,##0
+		lineageTag: 0be7c1e4-ffe7-4939-9ed9-edcfc340a689
+
+	measure 'Avg Internet Penetration (%)' = AVERAGE(Fact_Mobile_Usage[Internet_Users_Pct])
+		formatString: 0.0
+		lineageTag: e2d4e093-6ac3-4af0-bce7-4a25b2227239
+
+	measure 'Avg Smartphone Penetration (%)' = AVERAGE(Fact_Mobile_Usage[Smartphone_Penetration_Pct])
+		formatString: 0.0
+		lineageTag: 03a5a684-bb8e-4993-82f7-392fbd17d158
+
+	measure 'Avg Download Speed (Mbps)' = AVERAGE(Fact_Mobile_Usage[Avg_Download_Speed_Mbps])
+		formatString: 0.0
+		lineageTag: 267485d7-db81-4c28-80da-1cb0404a2b39
+
+	measure 'Avg 3G Coverage (%)' = AVERAGE(Fact_Mobile_Usage[3G_Coverage_Pct])
+		formatString: 0.0
+		lineageTag: a4e487fe-09e7-4e11-8d75-9db2fc6a7ea7
+
+	measure 'Avg 4G Coverage (%)' = AVERAGE(Fact_Mobile_Usage[4G_Coverage_Pct])
+		formatString: 0.0
+		lineageTag: afdab3ae-ab76-49be-ac8c-d684dd384864
+
+	measure 'Avg 5G Coverage (%)' = AVERAGE(Fact_Mobile_Usage[5G_Coverage_Pct])
+		formatString: 0.0
+		lineageTag: f4de2257-6f1a-455b-9439-fb24ae2e4a43
+
+	measure 'Countries With 5G Count' = CALCULATE(DISTINCTCOUNT(Fact_Mobile_Usage[Country_Code]), Fact_Mobile_Usage[5G_Coverage_Pct] >= 5)
+		formatString: 0
+		lineageTag: 0779642b-b300-435e-b535-d48f59ee5d6a
+
+	measure 'Ultra-High Tier Share (%)' = DIVIDE(CALCULATE(COUNTROWS(Fact_Mobile_Usage), Fact_Mobile_Usage[Consumption_Tier] = "Ultra-High"), COUNTROWS(Fact_Mobile_Usage), 0)
+		formatString: 0.0%
+		lineageTag: 2977f0c9-6660-4856-bde6-60d58cb725d0
+
+	column Key
+		dataType: string
+		lineageTag: c71998dc-68a9-4fff-b72a-301ec5da64f3
+		summarizeBy: none
+		sourceColumn: Key
+
+	column Country_Code
+		dataType: string
+		lineageTag: b6c5bc7f-6726-4c43-809e-f4b245a4af63
+		summarizeBy: none
+		sourceColumn: Country_Code
+
+	column Country_Name
+		dataType: string
+		lineageTag: 8f8217aa-4309-411d-a350-1fb1312ceb82
+		summarizeBy: none
+		sourceColumn: Country_Name
+
+	column Country_Label
+		dataType: string
+		lineageTag: 60533150-fb6b-463a-9fc6-55903cd40dfa
+		summarizeBy: none
+		sourceColumn: Country_Label
+
+	column Region
+		dataType: string
+		lineageTag: 6baca52b-2022-482c-a98a-532099f6940d
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Income_Group
+		dataType: string
+		lineageTag: a642a3db-82e5-4400-a9a1-cece49db31fd
+		summarizeBy: none
+		sourceColumn: Income_Group
+
+	column Is_CIS
+		dataType: string
+		lineageTag: 7a3da1d7-a975-4369-9932-9591272d3306
+		summarizeBy: none
+		sourceColumn: Is_CIS
+
+	column Capital_City
+		dataType: string
+		lineageTag: e53603d9-acfe-465d-96c7-472bbfcd2b32
+		summarizeBy: none
+		sourceColumn: Capital_City
+
+	column Latitude
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3e1b2725-b698-441d-b9b8-2805f149217a
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 0063f4c5-1014-42cd-ae6f-79552e852f6f
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a0c456e1-f197-411e-9843-a8aec0f8ede9
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Period
+		dataType: string
+		lineageTag: c166b110-1af0-4752-aaa6-7ea3bbed1354
+		summarizeBy: none
+		sourceColumn: Period
+
+	column Data_Type
+		dataType: string
+		lineageTag: 57ca593d-de1f-44e4-b381-aec87cf67abb
+		summarizeBy: none
+		sourceColumn: Data_Type
+
+	column Population
+		dataType: int64
+		formatString: 0
+		lineageTag: ec9ac1e1-f145-4bc2-a131-d5cde1338ff5
+		summarizeBy: sum
+		sourceColumn: Population
+
+	column Population_Mln
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8b866e95-5d8f-4e6c-bd93-b75da6e0c789
+		summarizeBy: sum
+		sourceColumn: Population_Mln
+
+	column GDP_per_capita_USD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7e4c4962-239b-4712-b948-f1038735839e
+		summarizeBy: none
+		sourceColumn: GDP_per_capita_USD
+
+	column Mobile_Subs_per100
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7061cc71-16df-4d43-95f9-3273b45b3dba
+		summarizeBy: none
+		sourceColumn: Mobile_Subs_per100
+
+	column Internet_Users_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 09b23c01-7a4c-4459-a88e-cacbe0fbf03e
+		summarizeBy: none
+		sourceColumn: Internet_Users_Pct
+
+	column Fixed_Broadband_per100
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 1b121380-7333-428b-b509-df01fec7e195
+		summarizeBy: none
+		sourceColumn: Fixed_Broadband_per100
+
+	column Urban_Pop_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: e01227ab-ae20-439a-bb37-72c75cf51c6e
+		summarizeBy: none
+		sourceColumn: Urban_Pop_Pct
+
+	column Smartphone_Penetration_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 88f1d445-2034-4310-89b5-a01fa1062e4b
+		summarizeBy: none
+		sourceColumn: Smartphone_Penetration_Pct
+
+	column 3G_Coverage_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 36f6ec4c-9a74-4d73-b2ae-559456f2a5d7
+		summarizeBy: none
+		sourceColumn: 3G_Coverage_Pct
+
+	column 4G_Coverage_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: e68d8b55-12dd-49bf-9a6a-13d12c3a725f
+		summarizeBy: none
+		sourceColumn: 4G_Coverage_Pct
+
+	column 5G_Coverage_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 1823edd5-34d6-44fa-86aa-07b5e3e51767
+		summarizeBy: none
+		sourceColumn: 5G_Coverage_Pct
+
+	column 4G_5G_Coverage_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: b90218bd-48ab-4830-be18-02d9446bc4f6
+		summarizeBy: none
+		sourceColumn: 4G_5G_Coverage_Pct
+
+	column Avg_Download_Speed_Mbps
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 52cad709-cc50-4446-9833-2f38b9a9b550
+		summarizeBy: none
+		sourceColumn: Avg_Download_Speed_Mbps
+
+	column Cost_Per_1GB_USD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c592c25a-b930-4f8b-b643-9fc58569b038
+		summarizeBy: none
+		sourceColumn: Cost_Per_1GB_USD
+
+	column Mobile_Internet_Users_Mln
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: e561789b-e7dd-49f4-a883-a43fe8661913
+		summarizeBy: sum
+		sourceColumn: Mobile_Internet_Users_Mln
+
+	column Avg_Traffic_Per_User_GB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 09497b0c-af98-4f75-9930-96e92a3644cd
+		summarizeBy: none
+		sourceColumn: Avg_Traffic_Per_User_GB
+
+	column Mobile_Data_Traffic_PB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 850cd988-4405-4fe1-a2bf-9497270561dc
+		summarizeBy: sum
+		sourceColumn: Mobile_Data_Traffic_PB
+
+	column Mobile_Data_Traffic_TB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: bbbe550e-e33e-4cde-8fb5-166be4227ba9
+		summarizeBy: sum
+		sourceColumn: Mobile_Data_Traffic_TB
+
+	column Consumption_Tier
+		dataType: string
+		lineageTag: 32065463-3cbd-4a0c-9e54-5a0cd27b3d84
+		summarizeBy: none
+		sourceColumn: Consumption_Tier
+
+	column Dominant_Network
+		dataType: string
+		lineageTag: 8bef3f06-6408-477c-a306-e6c212c5bc60
+		summarizeBy: none
+		sourceColumn: Dominant_Network
+
+	column Tariff_Type
+		dataType: string
+		lineageTag: fdd08958-eb8a-4532-ae34-2422f9fb8ad3
+		summarizeBy: none
+		sourceColumn: Tariff_Type
+
+	column Tariff_Package
+		dataType: string
+		lineageTag: 6405526a-3e59-4c16-8433-ef1444c63e8a
+		summarizeBy: none
+		sourceColumn: Tariff_Package
+
+	column Launch_4G_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d96822ce-3396-4d15-9287-dac653caa1eb
+		summarizeBy: none
+		sourceColumn: Launch_4G_Year
+
+	column Launch_5G_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f82cac5c-ab3b-4d97-9000-4ee907747641
+		summarizeBy: none
+		sourceColumn: Launch_5G_Year
+
+	column WB_Data_Status
+		dataType: string
+		lineageTag: d6b1815a-58b4-4a48-8ade-d157d7965340
+		summarizeBy: none
+		sourceColumn: WB_Data_Status
+
+	partition Fact_Mobile_Usage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\clean_master_data.csv"),[Delimiter=",", Columns=38, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Key", type text}, {"Country_Code", type text}, {"Country_Name", type text}, {"Country_Label", type text}, {"Region", type text}, {"Income_Group", type text}, {"Is_CIS", type text}, {"Capital_City", type text}, {"Latitude", type number}, {"Longitude", type number}, {"Year", Int64.Type}, {"Period", type text}, {"Data_Type", type text}, {"Population", Int64.Type}, {"Population_Mln", type number}, {"GDP_per_capita_USD", type number}, {"Mobile_Subs_per100", type number}, {"Internet_Users_Pct", type number}, {"Fixed_Broadband_per100", type number}, {"Urban_Pop_Pct", type number}, {"Smartphone_Penetration_Pct", type number}, {"3G_Coverage_Pct", type number}, {"4G_Coverage_Pct", type number}, {"5G_Coverage_Pct", type number}, {"4G_5G_Coverage_Pct", type number}, {"Avg_Download_Speed_Mbps", type number}, {"Cost_Per_1GB_USD", type number}, {"Mobile_Internet_Users_Mln", type number}, {"Avg_Traffic_Per_User_GB", type number}, {"Mobile_Data_Traffic_PB", type number}, {"Mobile_Data_Traffic_TB", type number}, {"Consumption_Tier", type text}, {"Dominant_Network", type text}, {"Tariff_Type", type text}, {"Tariff_Package", type text}, {"Launch_4G_Year", Int64.Type}, {"Launch_5G_Year", Int64.Type}, {"WB_Data_Status", type text}}, "en-US")
+				in
+				    ChangedType
+

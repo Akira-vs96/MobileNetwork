@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ac084212884a4ff4a699",
+  "position": {
+    "x": 648,
+    "y": 146,
+    "z": 5000,
+    "height": 560,
+    "width": 616,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_08_NeuralNet"
+                    }
+                  },
+                  "Property": "Epoch"
+                }
+              },
+              "queryRef": "ML_08_NeuralNet.Epoch",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_08_NeuralNet"
+                    }
+                  },
+                  "Property": "MLP Train Accuracy"
+                }
+              },
+              "queryRef": "ML_08_NeuralNet.MLP Train Accuracy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_08_NeuralNet"
+                    }
+                  },
+                  "Property": "MLP Test Accuracy"
+                }
+              },
+              "queryRef": "ML_08_NeuralNet.MLP Test Accuracy"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MLP нейрондық желісі: дәуірлер бойынша Train және Test дәлдігі'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

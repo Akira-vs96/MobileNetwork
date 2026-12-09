@@ -1,0 +1,117 @@
+table ML_01_Regression
+	lineageTag: cedf7d79-601a-463e-a261-3947fc2f54ba
+
+	measure 'Reg Actual Traffic (PB)' = AVERAGE(ML_01_Regression[Actual_Traffic_PB])
+		formatString: #,##0.0
+		lineageTag: ef022340-03e4-4a4b-a81c-80a1b1fe86a9
+
+	measure 'Reg Predicted Traffic (PB)' = AVERAGE(ML_01_Regression[Predicted_Traffic_PB])
+		formatString: #,##0.0
+		lineageTag: 8c6b6772-2035-4b87-858c-8e63ce38e7eb
+
+	measure 'Reg Best R2 Score' = MAX(ML_01_Regression[R2_Test])
+		formatString: 0.0000
+		lineageTag: 7c2cdf35-f1ec-4ea0-997c-3b5cc920121f
+
+	measure 'Reg Best R2 Log Score' = MAX(ML_01_Regression[R2_Log_Test])
+		formatString: 0.0000
+		lineageTag: 94b40c44-e8cf-43f9-8942-312779ba7bce
+
+	measure 'Reg R2 (PB)' = AVERAGE(ML_01_Regression[R2_Test])
+		formatString: 0.0000
+		lineageTag: 81f3f450-ee6b-4677-9823-879ff752d47a
+
+	measure 'Reg R2 (Log)' = AVERAGE(ML_01_Regression[R2_Log_Test])
+		formatString: 0.0000
+		lineageTag: 80e9526b-44ba-4107-b517-f0e484d9dcf3
+
+	column Country_Code
+		dataType: string
+		lineageTag: ce8d39b9-6af2-485a-8239-dc309cd0be20
+		summarizeBy: none
+		sourceColumn: Country_Code
+
+	column Country_Name
+		dataType: string
+		lineageTag: 1aa782ed-339c-4619-9a59-b3a44c3d858b
+		summarizeBy: none
+		sourceColumn: Country_Name
+
+	column Region
+		dataType: string
+		lineageTag: 32072b7c-da1d-4286-a067-a31c275fa058
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f12cc46-3749-43fa-85d0-ddb11db0920b
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Model
+		dataType: string
+		lineageTag: 48d34b76-b00a-493b-a918-c6e0659ca631
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Actual_Traffic_PB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4a3a7b55-805d-46b7-8cf4-38a8a777b609
+		summarizeBy: sum
+		sourceColumn: Actual_Traffic_PB
+
+	column Predicted_Traffic_PB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: cf7ab3e9-751a-44fd-b6cc-f4183bbadc6e
+		summarizeBy: sum
+		sourceColumn: Predicted_Traffic_PB
+
+	column Residual_PB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d2a8e3d4-94bf-4165-913b-cbf8a49b6fb7
+		summarizeBy: sum
+		sourceColumn: Residual_PB
+
+	column R2_Test
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a6897c52-56a4-4bf6-82a5-207714c39d32
+		summarizeBy: none
+		sourceColumn: R2_Test
+
+	column R2_Log_Test
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 5e3bd918-6631-4048-9950-0494cc188a3d
+		summarizeBy: none
+		sourceColumn: R2_Log_Test
+
+	column MAE_Test
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6fb1f398-2702-4d1c-a399-1038c58f9f67
+		summarizeBy: none
+		sourceColumn: MAE_Test
+
+	column RMSE_Test
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f4b19c67-b3ae-48be-ba95-3a61ef24bde5
+		summarizeBy: none
+		sourceColumn: RMSE_Test
+
+	partition ML_01_Regression = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\01_regression_results.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Country_Code", type text}, {"Country_Name", type text}, {"Region", type text}, {"Year", Int64.Type}, {"Model", type text}, {"Actual_Traffic_PB", type number}, {"Predicted_Traffic_PB", type number}, {"Residual_PB", type number}, {"R2_Test", type number}, {"R2_Log_Test", type number}, {"MAE_Test", type number}, {"RMSE_Test", type number}}, "en-US")
+				in
+				    ChangedType
+

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "1e49818fc11b4960814f",
+  "position": {
+    "x": 648,
+    "y": 146,
+    "z": 6000,
+    "height": 560,
+    "width": 616,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_00_Benchmark"
+                    }
+                  },
+                  "Property": "Method_Group"
+                }
+              },
+              "queryRef": "ML_00_Benchmark.Method_Group",
+              "displayName": "Әдіс тобы"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_00_Benchmark"
+                    }
+                  },
+                  "Property": "Model_Name"
+                }
+              },
+              "queryRef": "ML_00_Benchmark.Model_Name",
+              "displayName": "Модель"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_00_Benchmark"
+                    }
+                  },
+                  "Property": "Primary_Metric_Name"
+                }
+              },
+              "queryRef": "ML_00_Benchmark.Primary_Metric_Name",
+              "displayName": "Метрика"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_00_Benchmark"
+                    }
+                  },
+                  "Property": "Primary_Metric_Value"
+                }
+              },
+              "queryRef": "ML_00_Benchmark.Primary_Metric_Value",
+              "displayName": "Мәні"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "ML_00_Benchmark.Method_Group"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "ML_00_Benchmark.Model_Name"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "ML_00_Benchmark.Primary_Metric_Name"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "ML_00_Benchmark.Primary_Metric_Value"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Барлық 10 ML әдісінің салыстырмалы бенчмаркі'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

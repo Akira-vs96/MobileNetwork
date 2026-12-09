@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9170041b53c3452c9e38",
+  "position": {
+    "x": 20,
+    "y": 145,
+    "z": 4000,
+    "height": 270,
+    "width": 610,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_03_Classification"
+                    }
+                  },
+                  "Property": "Model"
+                }
+              },
+              "queryRef": "ML_03_Classification.Model",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_03_Classification"
+                    }
+                  },
+                  "Property": "Clf Accuracy"
+                }
+              },
+              "queryRef": "ML_03_Classification.Clf Accuracy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_03_Classification"
+                    }
+                  },
+                  "Property": "Clf F1"
+                }
+              },
+              "queryRef": "ML_03_Classification.Clf F1"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Классификация: Decision Tree және Logistic Regression'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

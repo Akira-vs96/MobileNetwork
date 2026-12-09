@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c6b4d2a19e8f4a7b8c9d",
+  "position": {
+    "x": 648,
+    "y": 394,
+    "z": 6000,
+    "height": 312,
+    "width": 616,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_02_Clustering"
+                    }
+                  },
+                  "Property": "Cluster_Name"
+                }
+              },
+              "queryRef": "ML_02_Clustering.Cluster_Name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_02_Clustering"
+                    }
+                  },
+                  "Property": "Cluster Avg Traffic (GB/mo)"
+                }
+              },
+              "queryRef": "ML_02_Clustering.Cluster Avg Traffic (GB/mo)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Кластерлер бойынша орташа мобильді трафик (ГБ/ай, 2024)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

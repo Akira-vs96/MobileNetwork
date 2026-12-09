@@ -1,0 +1,116 @@
+table ML_07_Anomalies
+	lineageTag: 1a35fec7-d7ed-44c9-9f28-b9f187cb4c45
+
+	measure 'Anomalies Total Flagged' = CALCULATE(COUNTROWS(ML_07_Anomalies), ML_07_Anomalies[Is_Anomaly_Any] = 1)
+		formatString: #,##0
+		lineageTag: 93f7854d-c588-40f0-a56a-5a519d2c3b90
+
+	measure 'Anomalies IsoForest Count' = CALCULATE(COUNTROWS(ML_07_Anomalies), ML_07_Anomalies[Is_Anomaly_IsoForest] = 1)
+		formatString: #,##0
+		lineageTag: c716c4a1-d2d9-4d52-bc7d-05544280a543
+
+	measure 'Anomalies Statistical Count' = CALCULATE(COUNTROWS(ML_07_Anomalies), ML_07_Anomalies[Is_Anomaly_Stat] = 1)
+		formatString: #,##0
+		lineageTag: e04b05bb-dc59-44d8-b6b2-b09bb4aaa0ab
+
+	measure 'Anomaly Rate (%)' = DIVIDE([Anomalies Total Flagged], COUNTROWS(ML_07_Anomalies), 0)
+		formatString: 0.00%
+		lineageTag: 0c44f326-534d-4d85-bef0-e0badbb64ddc
+
+	column Country_Code
+		dataType: string
+		lineageTag: 5752c8e2-787a-4f04-8bf8-5e4769e71d5b
+		summarizeBy: none
+		sourceColumn: Country_Code
+
+	column Country_Name
+		dataType: string
+		lineageTag: efc5ab39-527d-4b42-a4d3-d2675948c2a6
+		summarizeBy: none
+		sourceColumn: Country_Name
+
+	column Region
+		dataType: string
+		lineageTag: 8e8c5036-b98a-44fc-abbc-ef717439e237
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b8a517c-19ec-4361-b5f1-42cda30c3bcb
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Avg_Traffic_Per_User_GB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7e519863-0b4a-47a5-9d2f-62bd5a423dbf
+		summarizeBy: none
+		sourceColumn: Avg_Traffic_Per_User_GB
+
+	column Mobile_Data_Traffic_PB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 629116f1-68b3-46f2-919b-54c4e582b47d
+		summarizeBy: sum
+		sourceColumn: Mobile_Data_Traffic_PB
+
+	column YoY_Traffic_Growth_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: b73d54f3-0a65-4699-bdf8-7e723f30ef19
+		summarizeBy: none
+		sourceColumn: YoY_Traffic_Growth_Pct
+
+	column Z_Score_Traffic
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4c0fa0db-52f9-4e39-984d-71d6fdfb35ea
+		summarizeBy: none
+		sourceColumn: Z_Score_Traffic
+
+	column Z_Score_YoY
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 83ff6312-a89c-421f-987c-28709e45e878
+		summarizeBy: none
+		sourceColumn: Z_Score_YoY
+
+	column Is_Anomaly_Stat
+		dataType: int64
+		formatString: 0
+		lineageTag: bba18fdc-64d5-4b63-b511-d3a3d7df45b3
+		summarizeBy: sum
+		sourceColumn: Is_Anomaly_Stat
+
+	column Is_Anomaly_IsoForest
+		dataType: int64
+		formatString: 0
+		lineageTag: c696a2e2-62d0-41b1-b947-1bee1d108b8c
+		summarizeBy: sum
+		sourceColumn: Is_Anomaly_IsoForest
+
+	column Is_Anomaly_Any
+		dataType: int64
+		formatString: 0
+		lineageTag: c414356d-1391-4715-8387-03f91551a579
+		summarizeBy: sum
+		sourceColumn: Is_Anomaly_Any
+
+	column Anomaly_Reason
+		dataType: string
+		lineageTag: 5db951ec-f2ce-479b-a524-9124d02f40dc
+		summarizeBy: none
+		sourceColumn: Anomaly_Reason
+
+	partition ML_07_Anomalies = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\07_anomalies_results.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Country_Code", type text}, {"Country_Name", type text}, {"Region", type text}, {"Year", Int64.Type}, {"Avg_Traffic_Per_User_GB", type number}, {"Mobile_Data_Traffic_PB", type number}, {"YoY_Traffic_Growth_Pct", type number}, {"Z_Score_Traffic", type number}, {"Z_Score_YoY", type number}, {"Is_Anomaly_Stat", Int64.Type}, {"Is_Anomaly_IsoForest", Int64.Type}, {"Is_Anomaly_Any", Int64.Type}, {"Anomaly_Reason", type text}}, "en-US")
+				in
+				    ChangedType
+

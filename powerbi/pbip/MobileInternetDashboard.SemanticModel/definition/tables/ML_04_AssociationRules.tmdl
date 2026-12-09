@@ -1,0 +1,84 @@
+table ML_04_AssociationRules
+	lineageTag: 134d3e2b-897d-4144-93bd-9845712f5b62
+
+	measure 'Rules Total Count' = COUNTROWS(ML_04_AssociationRules)
+		formatString: 0
+		lineageTag: f1f5f518-6e91-4a49-80e0-8305f6f1e47f
+
+	measure 'Rules Max Lift' = MAX(ML_04_AssociationRules[Lift])
+		formatString: 0.00
+		lineageTag: ede39e3e-2bb3-4c1b-8872-1434898bec4b
+
+	measure 'Rules Avg Confidence' = AVERAGE(ML_04_AssociationRules[Confidence])
+		formatString: 0.0%
+		lineageTag: dab38d48-3ac2-4278-a887-99fdf1583600
+
+	column Rule_Text
+		dataType: string
+		lineageTag: 47e5bb8a-e5fa-43eb-b8c5-fc6dda448f7a
+		summarizeBy: none
+		sourceColumn: Rule_Text
+
+	column Antecedents
+		dataType: string
+		lineageTag: 3ee65889-f9fb-4da9-a01a-525a25cf6fba
+		summarizeBy: none
+		sourceColumn: Antecedents
+
+	column Consequents
+		dataType: string
+		lineageTag: 42ce7fb3-dd40-4f7c-9a19-6eaea2dfd636
+		summarizeBy: none
+		sourceColumn: Consequents
+
+	column Support
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: cc56ce82-f946-4082-96d8-f423ee4d8eb4
+		summarizeBy: none
+		sourceColumn: Support
+
+	column Confidence
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 969e16ae-5234-4095-96e6-59da774e1c80
+		summarizeBy: none
+		sourceColumn: Confidence
+
+	column Lift
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: eb87eab7-7056-4f6b-a796-b423dd6d76ee
+		summarizeBy: none
+		sourceColumn: Lift
+
+	column Leverage
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 67a7e03d-e970-4b4e-8e41-bd821726486b
+		summarizeBy: none
+		sourceColumn: Leverage
+
+	column Conviction
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 12d1c885-e383-4bfa-be0d-3bb71e86aacc
+		summarizeBy: none
+		sourceColumn: Conviction
+
+	column Interpretation
+		dataType: string
+		lineageTag: 067d6568-80f7-494e-8e44-3df3d5232bfe
+		summarizeBy: none
+		sourceColumn: Interpretation
+
+	partition ML_04_AssociationRules = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\04_association_rules.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Rule_Text", type text}, {"Antecedents", type text}, {"Consequents", type text}, {"Support", type number}, {"Confidence", type number}, {"Lift", type number}, {"Leverage", type number}, {"Conviction", type number}, {"Interpretation", type text}}, "en-US")
+				in
+				    ChangedType
+

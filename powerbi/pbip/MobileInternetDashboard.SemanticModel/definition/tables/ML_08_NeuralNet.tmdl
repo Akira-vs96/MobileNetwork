@@ -1,0 +1,77 @@
+table ML_08_NeuralNet
+	lineageTag: bf5a6f08-fa54-4062-b44f-91d80cc08815
+
+	measure 'MLP Final Test Accuracy' = CALCULATE(MAX(ML_08_NeuralNet[Test_Accuracy]), ML_08_NeuralNet[Epoch] = 50)
+		formatString: 0.00%
+		lineageTag: c1d6fbc4-308b-478c-9a8c-b1c10e77e112
+
+	measure 'MLP Overfit Gap' = CALCULATE(MAX(ML_08_NeuralNet[Overfit_Gap]), ML_08_NeuralNet[Epoch] = 50)
+		formatString: 0.0000
+		lineageTag: 9d322dae-7de8-49f9-90af-e9e206336354
+
+	measure 'MLP Train Accuracy' = AVERAGE(ML_08_NeuralNet[Train_Accuracy])
+		formatString: 0.00%
+		lineageTag: 50fb831b-5fb2-416f-8b89-5a6198d30d71
+
+	measure 'MLP Test Accuracy' = AVERAGE(ML_08_NeuralNet[Test_Accuracy])
+		formatString: 0.00%
+		lineageTag: 0bc2a42e-1ace-4c43-a48c-8f74055820d0
+
+	column Epoch
+		dataType: int64
+		formatString: 0
+		lineageTag: 996ccb03-7320-49e3-840d-12f12c63e459
+		summarizeBy: none
+		sourceColumn: Epoch
+
+	column Model
+		dataType: string
+		lineageTag: 013a8a79-cc0a-44c3-a4cb-6c3c096ec93d
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Train_Accuracy
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 35a454b4-d63e-45c8-b7d2-197bc74113a8
+		summarizeBy: none
+		sourceColumn: Train_Accuracy
+
+	column Test_Accuracy
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a62bf3e0-e0c0-4141-b87f-9c29448b6b92
+		summarizeBy: none
+		sourceColumn: Test_Accuracy
+
+	column Overfit_Gap
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9bd9d6c0-2d18-4845-b8ac-6b7f1b05d0fe
+		summarizeBy: none
+		sourceColumn: Overfit_Gap
+
+	column Test_F1_Weighted
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 10819821-5b2d-429f-9de1-632891552158
+		summarizeBy: none
+		sourceColumn: Test_F1_Weighted
+
+	column Loss
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 82ac2b0e-85cf-417c-8d5b-3e46abe68d90
+		summarizeBy: none
+		sourceColumn: Loss
+
+	partition ML_08_NeuralNet = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\08_neural_network_results.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Epoch", Int64.Type}, {"Model", type text}, {"Train_Accuracy", type number}, {"Test_Accuracy", type number}, {"Overfit_Gap", type number}, {"Test_F1_Weighted", type number}, {"Loss", type number}}, "en-US")
+				in
+				    ChangedType
+

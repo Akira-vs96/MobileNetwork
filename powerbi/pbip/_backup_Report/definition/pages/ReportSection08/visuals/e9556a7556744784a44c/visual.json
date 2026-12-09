@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e9556a7556744784a44c",
+  "position": {
+    "x": 20,
+    "y": 145,
+    "z": 4000,
+    "height": 550,
+    "width": 750,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Calendar"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "Dim_Calendar.Year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_05_TimeSeries"
+                    }
+                  },
+                  "Property": "TS Actual GB"
+                }
+              },
+              "queryRef": "ML_05_TimeSeries.TS Actual GB"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_05_TimeSeries"
+                    }
+                  },
+                  "Property": "TS Moving Avg 3Y"
+                }
+              },
+              "queryRef": "ML_05_TimeSeries.TS Moving Avg 3Y"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_05_TimeSeries"
+                    }
+                  },
+                  "Property": "TS ETS Forecast GB"
+                }
+              },
+              "queryRef": "ML_05_TimeSeries.TS ETS Forecast GB"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_05_TimeSeries"
+                    }
+                  },
+                  "Property": "TS ARIMA Forecast GB"
+                }
+              },
+              "queryRef": "ML_05_TimeSeries.TS ARIMA Forecast GB"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Уақыттық қатар және 2027–2034 жж. болжамы (ETS және ARIMA)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

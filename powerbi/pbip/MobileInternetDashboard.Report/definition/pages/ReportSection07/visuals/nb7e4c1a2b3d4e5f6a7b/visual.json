@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "nb7e4c1a2b3d4e5f6a7b",
+  "position": {
+    "x": 648,
+    "y": 434,
+    "z": 7000,
+    "height": 272,
+    "width": 616,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_09_NaiveBayes"
+                    }
+                  },
+                  "Property": "Class_Label"
+                }
+              },
+              "queryRef": "ML_09_NaiveBayes.Class_Label",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ML_09_NaiveBayes"
+                        }
+                      },
+                      "Property": "Precision"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ML_09_NaiveBayes.Precision)",
+              "nativeQueryRef": "Average of Precision"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ML_09_NaiveBayes"
+                        }
+                      },
+                      "Property": "Recall"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ML_09_NaiveBayes.Recall)",
+              "nativeQueryRef": "Average of Recall"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ML_09_NaiveBayes"
+                        }
+                      },
+                      "Property": "F1_Score"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ML_09_NaiveBayes.F1_Score)",
+              "nativeQueryRef": "Average of F1_Score"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gaussian Naive Bayes: кластар бойынша Precision, Recall және F1'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

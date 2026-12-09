@@ -1,0 +1,132 @@
+table ML_02_Clustering
+	lineageTag: 90924865-2742-4642-b73e-031401ae7026
+
+	measure 'Cluster Silhouette Score' = MAX(ML_02_Clustering[Silhouette_Score])
+		formatString: 0.0000
+		lineageTag: 699ca83b-fbef-4ac3-903f-0c69db6f05c5
+
+	measure 'Cluster Countries Count' = DISTINCTCOUNT(ML_02_Clustering[Country_Code])
+		formatString: 0
+		lineageTag: f7d39b33-fed4-4f03-9166-dea8bb295a95
+
+	measure 'Cluster Avg Traffic (GB/mo)' = AVERAGE(ML_02_Clustering[Avg_Traffic_Per_User_GB])
+		formatString: 0.00
+		lineageTag: f681a94f-0d56-42d8-8254-41d841881d31
+
+	column Country_Code
+		dataType: string
+		lineageTag: 2991b4b1-9c91-4335-be76-4bcdf5415319
+		summarizeBy: none
+		sourceColumn: Country_Code
+
+	column Country_Name
+		dataType: string
+		lineageTag: ef1423d3-3f22-489a-b911-382e246caeb5
+		summarizeBy: none
+		sourceColumn: Country_Name
+
+	column Region
+		dataType: string
+		lineageTag: 7c3bd7da-1e72-4d69-b270-6d90a5824e63
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Income_Group
+		dataType: string
+		lineageTag: 97129743-0dc2-4fee-9d75-3f6ad73ea321
+		summarizeBy: none
+		sourceColumn: Income_Group
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b27ba8a2-c835-4dfc-ae0d-82017b4042d2
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Cluster_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e88ff00b-a007-4072-a699-5c92765fd328
+		summarizeBy: none
+		sourceColumn: Cluster_ID
+
+	column Cluster_Name
+		dataType: string
+		lineageTag: da32f5ee-ca18-402b-9cc4-da666066d5a1
+		summarizeBy: none
+		sourceColumn: Cluster_Name
+
+	column Silhouette_Score
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 27289aa1-5379-4a7c-9f9a-281286e90723
+		summarizeBy: none
+		sourceColumn: Silhouette_Score
+
+	column Avg_Traffic_Per_User_GB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: b40564ab-3649-4e69-8272-9f97a84bdf70
+		summarizeBy: none
+		sourceColumn: Avg_Traffic_Per_User_GB
+
+	column Mobile_Data_Traffic_PB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2f633341-1190-4e83-bc7a-682d5bf289c2
+		summarizeBy: sum
+		sourceColumn: Mobile_Data_Traffic_PB
+
+	column GDP_per_capita_USD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3093c7f4-6a3b-406e-bf72-36f85f4fd728
+		summarizeBy: none
+		sourceColumn: GDP_per_capita_USD
+
+	column Internet_Users_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3576de3e-4863-43a3-afbe-203851dafe38
+		summarizeBy: none
+		sourceColumn: Internet_Users_Pct
+
+	column 4G_5G_Coverage_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2badb988-47a2-4193-9b83-4e3c97e1f12f
+		summarizeBy: none
+		sourceColumn: 4G_5G_Coverage_Pct
+
+	column 5G_Coverage_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ff9a40e2-1452-480b-a377-6155c3222a08
+		summarizeBy: none
+		sourceColumn: 5G_Coverage_Pct
+
+	column Cost_Per_1GB_USD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7e393ce3-1514-4e84-9993-09733132fb25
+		summarizeBy: none
+		sourceColumn: Cost_Per_1GB_USD
+
+	column Smartphone_Penetration_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: b0628008-f7a3-4b8c-9067-29fa3b082876
+		summarizeBy: none
+		sourceColumn: Smartphone_Penetration_Pct
+
+	partition ML_02_Clustering = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\02_clustering_results.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Country_Code", type text}, {"Country_Name", type text}, {"Region", type text}, {"Income_Group", type text}, {"Year", Int64.Type}, {"Cluster_ID", Int64.Type}, {"Cluster_Name", type text}, {"Silhouette_Score", type number}, {"Avg_Traffic_Per_User_GB", type number}, {"Mobile_Data_Traffic_PB", type number}, {"GDP_per_capita_USD", type number}, {"Internet_Users_Pct", type number}, {"4G_5G_Coverage_Pct", type number}, {"5G_Coverage_Pct", type number}, {"Cost_Per_1GB_USD", type number}, {"Smartphone_Penetration_Pct", type number}}, "en-US")
+				in
+				    ChangedType
+

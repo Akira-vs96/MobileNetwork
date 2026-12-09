@@ -1,0 +1,42 @@
+table ML_03_ConfusionMatrix
+	lineageTag: 3028c4e9-511d-4e6f-9f26-56a021ba6901
+
+	measure 'CM Total Predictions' = SUM(ML_03_ConfusionMatrix[Count])
+		formatString: #,##0
+		lineageTag: dec4c208-cff3-45ac-a9de-3ab7719ba7fe
+
+	column Model
+		dataType: string
+		lineageTag: 7298dfbb-3e12-4332-b789-2498e0e2b697
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Actual_Class
+		dataType: string
+		lineageTag: e44538bc-b5da-41ab-a49d-2e1045852171
+		summarizeBy: none
+		sourceColumn: Actual_Class
+
+	column Predicted_Class
+		dataType: string
+		lineageTag: 75816b34-080a-4d92-a2f7-7c4757e35d60
+		summarizeBy: none
+		sourceColumn: Predicted_Class
+
+	column Count
+		dataType: int64
+		formatString: 0
+		lineageTag: e51f639d-8678-4ae6-a526-42b44a86ad06
+		summarizeBy: sum
+		sourceColumn: Count
+
+	partition ML_03_ConfusionMatrix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\03_confusion_matrix.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Model", type text}, {"Actual_Class", type text}, {"Predicted_Class", type text}, {"Count", Int64.Type}}, "en-US")
+				in
+				    ChangedType
+

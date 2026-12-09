@@ -1,0 +1,110 @@
+table Fact_Group_By
+	lineageTag: 8acf0c11-c938-4caa-97e2-66cc6cc03a5f
+
+	column Region
+		dataType: string
+		lineageTag: 3fb552b5-db65-4674-940e-4d6378d4ff85
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 74820886-ad54-4e05-bbc3-b20f51fa13a0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Countries
+		dataType: int64
+		formatString: 0
+		lineageTag: 4695f26b-aa4b-4719-adc7-8cbece7c89f1
+		summarizeBy: sum
+		sourceColumn: Countries
+
+	column Population_Mln
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1eb5124-6389-4343-a08f-a19d01513324
+		summarizeBy: sum
+		sourceColumn: Population_Mln
+
+	column Mobile_Internet_Users_Mln
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a33cf76d-e490-4a3f-93ce-546f04ddadc7
+		summarizeBy: sum
+		sourceColumn: Mobile_Internet_Users_Mln
+
+	column Total_Traffic_PB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f859fb5f-1186-4922-b671-723648036d2c
+		summarizeBy: sum
+		sourceColumn: Total_Traffic_PB
+
+	column Avg_Traffic_Per_User_GB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ed331266-89af-49b7-a5df-65619437c443
+		summarizeBy: none
+		sourceColumn: Avg_Traffic_Per_User_GB
+
+	column Median_Traffic_Per_User_GB
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8722a343-8231-4e6f-aa77-c81374fbf3da
+		summarizeBy: none
+		sourceColumn: Median_Traffic_Per_User_GB
+
+	column Avg_Internet_Users_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6409f36c-6e74-4b1e-83f8-49cf4f6a101f
+		summarizeBy: none
+		sourceColumn: Avg_Internet_Users_Pct
+
+	column Avg_Mobile_Subs_per100
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f77ccd0a-8960-455f-95f5-3bf1539abd31
+		summarizeBy: none
+		sourceColumn: Avg_Mobile_Subs_per100
+
+	column Avg_4G_5G_Coverage_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ae4938a6-8b76-4b2e-aa11-7403fc6d9540
+		summarizeBy: none
+		sourceColumn: Avg_4G_5G_Coverage_Pct
+
+	column Avg_Cost_Per_1GB_USD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d7d60aaa-1b5a-4581-a328-2e1fec0c83fc
+		summarizeBy: none
+		sourceColumn: Avg_Cost_Per_1GB_USD
+
+	column Avg_GDP_per_capita_USD
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d1f2f0ec-0736-4443-a7f5-f026562b943d
+		summarizeBy: none
+		sourceColumn: Avg_GDP_per_capita_USD
+
+	column Traffic_Share_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ec02ecfd-3f18-4d13-9057-d56962a5e6af
+		summarizeBy: none
+		sourceColumn: Traffic_Share_Pct
+
+	partition Fact_Group_By = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\group_by_region_year.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Region", type text}, {"Year", Int64.Type}, {"Countries", Int64.Type}, {"Population_Mln", type number}, {"Mobile_Internet_Users_Mln", type number}, {"Total_Traffic_PB", type number}, {"Avg_Traffic_Per_User_GB", type number}, {"Median_Traffic_Per_User_GB", type number}, {"Avg_Internet_Users_Pct", type number}, {"Avg_Mobile_Subs_per100", type number}, {"Avg_4G_5G_Coverage_Pct", type number}, {"Avg_Cost_Per_1GB_USD", type number}, {"Avg_GDP_per_capita_USD", type number}, {"Traffic_Share_Pct", type number}}, "en-US")
+				in
+				    ChangedType
+

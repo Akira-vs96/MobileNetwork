@@ -1,0 +1,67 @@
+table ML_00_Benchmark
+	lineageTag: 2fa01a90-3513-443b-b10d-f5103895084a
+
+	measure 'Benchmark Models Count' = COUNTROWS(ML_00_Benchmark)
+		formatString: 0
+		lineageTag: 88cc37d1-eda9-47f6-95a0-0de3e50baae3
+
+	column Method_Group
+		dataType: string
+		lineageTag: 3800ebc1-b46a-4165-bae4-9968557d57cf
+		summarizeBy: none
+		sourceColumn: Method_Group
+
+	column Model_Name
+		dataType: string
+		lineageTag: ec26271f-1355-4e51-977c-8bc5fe837eba
+		summarizeBy: none
+		sourceColumn: Model_Name
+
+	column Target
+		dataType: string
+		lineageTag: 63e80fb4-4c23-40be-bdf8-6ec2e50a28d1
+		summarizeBy: none
+		sourceColumn: Target
+
+	column Primary_Metric_Name
+		dataType: string
+		lineageTag: 3480f3e0-1295-4029-baf9-06c08d969373
+		summarizeBy: none
+		sourceColumn: Primary_Metric_Name
+
+	column Primary_Metric_Value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 43aa1221-2a59-4c96-80c6-a7a03338e5d9
+		summarizeBy: none
+		sourceColumn: Primary_Metric_Value
+
+	column Secondary_Metric_Name
+		dataType: string
+		lineageTag: 74858fb0-6a28-47bf-b8b5-d06c90d43d81
+		summarizeBy: none
+		sourceColumn: Secondary_Metric_Name
+
+	column Secondary_Metric_Value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 07aa3584-23f0-4665-847f-086fd8209c22
+		summarizeBy: none
+		sourceColumn: Secondary_Metric_Value
+
+	column Extra_Info
+		dataType: string
+		lineageTag: 941fbc1d-96eb-4287-9abc-986e313b49e5
+		summarizeBy: none
+		sourceColumn: Extra_Info
+
+	partition ML_00_Benchmark = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\00_models_benchmark.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Method_Group", type text}, {"Model_Name", type text}, {"Target", type text}, {"Primary_Metric_Name", type text}, {"Primary_Metric_Value", type number}, {"Secondary_Metric_Name", type text}, {"Secondary_Metric_Value", type number}, {"Extra_Info", type text}}, "en-US")
+				in
+				    ChangedType
+

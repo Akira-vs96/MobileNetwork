@@ -1,0 +1,77 @@
+table ML_03_Classification
+	lineageTag: 354eda5b-bc96-46a2-95b6-efd568047ba5
+
+	measure 'Clf Best Accuracy' = MAX(ML_03_Classification[Accuracy])
+		formatString: 0.00%
+		lineageTag: 1d292232-7abc-4745-85b1-2f0456a0f20d
+
+	measure 'Clf Best F1 Weighted' = MAX(ML_03_Classification[F1_Weighted])
+		formatString: 0.00%
+		lineageTag: 15125810-823f-4410-889c-1a68e883811f
+
+	measure 'Clf Accuracy' = AVERAGE(ML_03_Classification[Accuracy])
+		formatString: 0.00%
+		lineageTag: cc969dcd-ddb4-4833-94b8-6a2479ece35f
+
+	measure 'Clf F1' = AVERAGE(ML_03_Classification[F1_Weighted])
+		formatString: 0.00%
+		lineageTag: b4759811-68ee-4b8e-98de-d20ebaa4223d
+
+	column Model
+		dataType: string
+		lineageTag: 598754c3-6fdc-4fe1-bad6-c1754d13bbb8
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Accuracy
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9d699542-70b0-40af-8477-e3168e023a5c
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	column Precision_Weighted
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 5b4742a8-4273-4471-890b-09db19bb40c1
+		summarizeBy: none
+		sourceColumn: Precision_Weighted
+
+	column Recall_Weighted
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9366e423-6bde-4cb3-9288-3b02321dd3a7
+		summarizeBy: none
+		sourceColumn: Recall_Weighted
+
+	column F1_Weighted
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c0aa7207-8f33-4208-8140-0b9f77ba684c
+		summarizeBy: none
+		sourceColumn: F1_Weighted
+
+	column Train_Size
+		dataType: int64
+		formatString: 0
+		lineageTag: e864a5c4-af9c-4f48-96b3-bec2fdf794ba
+		summarizeBy: none
+		sourceColumn: Train_Size
+
+	column Test_Size
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bf57222-0f07-44cb-882b-a121f0967d63
+		summarizeBy: none
+		sourceColumn: Test_Size
+
+	partition ML_03_Classification = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\03_classification_results.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Model", type text}, {"Accuracy", type number}, {"Precision_Weighted", type number}, {"Recall_Weighted", type number}, {"F1_Weighted", type number}, {"Train_Size", Int64.Type}, {"Test_Size", Int64.Type}}, "en-US")
+				in
+				    ChangedType
+

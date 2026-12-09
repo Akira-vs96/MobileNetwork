@@ -1,0 +1,34 @@
+table Dim_Calendar
+	lineageTag: dbb84d89-6265-4f86-b593-111f75452f0c
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ca79f336-a9e4-453b-9a9c-180a132beb7f
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Period
+		dataType: string
+		lineageTag: a5bda306-f046-4854-a703-37285b1dec02
+		summarizeBy: none
+		sourceColumn: Period
+
+	column Is_Forecast_Year
+		dataType: string
+		lineageTag: 7098c26b-3f95-4ffa-a033-9aff78b257a0
+		summarizeBy: none
+		sourceColumn: Is_Forecast_Year
+
+	partition Dim_Calendar = m
+		mode: import
+		source =
+				let
+				    Years = List.Numbers(2006, 29, 1),
+				    ToTable = Table.FromList(Years, Splitter.SplitByNothing(), {"Year"}, null, ExtraValues.Error),
+				    Typed = Table.TransformColumnTypes(ToTable, {"Year", Int64.Type}),
+				    AddPeriod = Table.AddColumn(Typed, "Period", each if [Year] <= 2010 then "2006-2010 (3G)" else if [Year] <= 2015 then "2011-2015 (4G)" else if [Year] <= 2020 then "2016-2020 (COVID)" else if [Year] <= 2026 then "2021-2026 (5G)" else "2027-2034 (Forecast)", type text),
+				    AddFlag = Table.AddColumn(AddPeriod, "Is_Forecast_Year", each if [Year] > 2026 then "Forecast" else "Historical/Nowcast", type text)
+				in
+				    AddFlag
+

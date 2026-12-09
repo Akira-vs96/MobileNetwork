@@ -1,0 +1,389 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_region.region": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Region",
+			          "ConceptualProperty": "Region"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Өңір": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_mobile_usage.total_traffic_pb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Mobile_Usage",
+			          "ConceptualProperty": "Total Traffic (PB)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Трафик (ПБ)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_mobile_usage.avg_traffic_per_user_gb_mo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Mobile_Usage",
+			          "ConceptualProperty": "Avg Traffic Per User (GB/mo)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ГБ/ай": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_mobile_usage.avg_gdp_per_capita_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Mobile_Usage",
+			          "ConceptualProperty": "Avg GDP per Capita ($)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ЖІӨ ($)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ml_05_timeseries.scope": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ML_05_TimeSeries",
+			          "ConceptualProperty": "Scope"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Аумақ": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ml_05_timeseries.ts_ets_forecast_gb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ML_05_TimeSeries",
+			          "ConceptualProperty": "TS ETS Forecast GB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ETS (ГБ/ай)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ml_05_timeseries.ts_arima_forecast_gb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ML_05_TimeSeries",
+			          "ConceptualProperty": "TS ARIMA Forecast GB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ARIMA (ГБ/ай)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_calendar.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Calendar",
+			          "ConceptualProperty": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Жыл": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ml_00_benchmark.method_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ML_00_Benchmark",
+			          "ConceptualProperty": "Method_Group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Әдіс тобы": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ml_00_benchmark.model_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ML_00_Benchmark",
+			          "ConceptualProperty": "Model_Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Модель": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ml_00_benchmark.primary_metric_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ML_00_Benchmark",
+			          "ConceptualProperty": "Primary_Metric_Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Метрика": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ml_00_benchmark.primary_metric_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ML_00_Benchmark",
+			          "ConceptualProperty": "Primary_Metric_Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Мәні": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strat_action_plan.бағыт": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strat_Action_Plan",
+			          "ConceptualProperty": "Бағыт"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Бағыт": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strat_action_plan.анықталған_мәселе_немесе_тәуекел": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strat_Action_Plan",
+			          "ConceptualProperty": "Анықталған_мәселе_немесе_тәуекел"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Мәселе / тәуекел": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strat_action_plan.ұсынылатын_шешім_іс_шара": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strat_Action_Plan",
+			          "ConceptualProperty": "Ұсынылатын_шешім_іс_шара"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ұсынылатын іс-шара": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strat_action_plan.күтілетін_нәтиже_kpi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strat_Action_Plan",
+			          "ConceptualProperty": "Күтілетін_нәтиже_KPI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Күтілетін нәтиже (KPI)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strat_action_plan.мерзім": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strat_Action_Plan",
+			          "ConceptualProperty": "Мерзім"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Мерзім": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "strat_action_plan.басымдық": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Strat_Action_Plan",
+			          "ConceptualProperty": "Басымдық"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Басымдық": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

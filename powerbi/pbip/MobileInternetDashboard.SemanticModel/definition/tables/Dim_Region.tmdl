@@ -1,0 +1,21 @@
+table Dim_Region
+	lineageTag: 4300f1c5-1e0a-4e42-b540-29165175cd73
+
+	column Region
+		dataType: string
+		lineageTag: 920105f4-9837-451e-819c-a828f36f39b1
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Dim_Region = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\group_by_region_year.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Sel = Table.SelectColumns(Promoted, {"Region"}),
+				    Dedup = Table.Distinct(Sel, {"Region"}),
+				    Typed = Table.TransformColumnTypes(Dedup, {{"Region", type text}})
+				in
+				    Typed
+

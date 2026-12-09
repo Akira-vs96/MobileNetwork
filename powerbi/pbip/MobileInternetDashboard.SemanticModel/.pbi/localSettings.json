@@ -1,0 +1,5 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/localSettings/1.2.0/schema.json",
+  "userConsent": {},
+  "securityBindingsSignature": "AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAAStUZux790mfeVBWucCyJwAAAAACAAAAAAAQZgAAAAEAACAAAADNeKu2UvmGCu/jVxQaGzuygL5KAS91SIZ9Nzjsm4LarwAAAAAOgAAAAAIAACAAAAA3gK5P4ghNBKQE7EDdFl0uifov7q1TU1sbqMLTE2swslAAAAA1ao7CH2YbKB8RYBFS2z5Yi83gEIGygWteK+h03XqrHry9ElmisynNTAqitcEI+qNTplRi6rJLTGNy8HqHmgqMrZ1OzEI2DPp6o1xI1T1nSkAAAACI1Atb/lYbz0/1fMHNrw8tpRuQuyPUE7W2f+iXRNKjvanGmeAxvF1/aJpLNpPcM6jDUMmPbinyTavnAG3VpcA0"
+}

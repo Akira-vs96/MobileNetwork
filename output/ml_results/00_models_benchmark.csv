@@ -1,0 +1,14 @@
+﻿Method_Group,Model_Name,Target,Primary_Metric_Name,Primary_Metric_Value,Secondary_Metric_Name,Secondary_Metric_Value,Extra_Info
+1_Regression,LinearRegression,Mobile_Data_Traffic_PB,R2_Score,0.2643,RMSE_PB,19441.72,MAE=2203.34 PB; R2_log=0.9477
+1_Regression,Ridge,Mobile_Data_Traffic_PB,R2_Score,0.2636,RMSE_PB,19451.07,MAE=2204.73 PB; R2_log=0.9477
+1_Regression,RandomForestRegressor,Mobile_Data_Traffic_PB,R2_Score,0.8055,RMSE_PB,9995.24,MAE=794.58 PB; R2_log=0.9936
+2_Clustering,KMeans (k=4),Country_Digital_Segments_2024,Silhouette_Score,0.3839,Num_Clusters,4.0,Countries=205
+3_Classification,DecisionTree,Consumption_Tier,Accuracy,0.9152,F1_Weighted,0.9144,Precision=0.9152; Recall=0.9152
+3_Classification,LogisticRegression,Consumption_Tier,Accuracy,0.935,F1_Weighted,0.9354,Precision=0.9366; Recall=0.9350
+4_Association_Rules,Apriori (mlxtend),Digital_Feature_Cooccurrence,Max_Lift,5.8834,Rules_Count,30.0,Avg_Confidence=0.838
+5_Time_Series,"Holt-Winters ETS + ARIMA(1,2,1)",Avg_Traffic_Per_User_GB (2027-2034),Validation_MAPE_KAZ_Pct,14.13,Validation_MAPE_World_Pct,16.58,Forecast horizon: 8 years (2027-2034)
+6_PCA,PCA (2 Components),10D_Digital_Features,Cumulative_Variance_Pct,71.77,PC1_Variance_Pct,51.68,PC2=20.09%; PC3=9.09%
+7_Anomaly_Detection,Z-Score/IQR vs IsolationForest,Traffic_Outliers,Anomalies_IsoForest,173.0,Anomalies_Statistical,103.0,Overlap=63 rows
+8_Neural_Networks,"MLPClassifier (64, 32)",Consumption_Tier,Test_Accuracy,0.935,Overfit_Gap,-0.0038,Train=0.9312; MLPRegressor R2_log=0.9952
+9_Naive_Bayes,GaussianNB,Consumption_Tier,Accuracy,0.9141,F1_Weighted,0.9153,Precision=0.9183; Recall=0.9141
+10_kNN,k-NN (optimal k=9),Consumption_Tier,Accuracy,0.9141,F1_Weighted,0.9149,"Tested k in {3,5,7,9}"

@@ -1,0 +1,46 @@
+table Dim_Country
+	lineageTag: cea832f8-6225-4ad8-9cce-94676bc50fa1
+
+	column Country_Code
+		dataType: string
+		lineageTag: 657632aa-3620-496f-be63-c4b452f64670
+		summarizeBy: none
+		sourceColumn: Country_Code
+
+	column Country_Name
+		dataType: string
+		lineageTag: 250e56ea-7531-475b-8a85-61d0394aa1a1
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country_Name
+
+	column Region
+		dataType: string
+		lineageTag: e0401419-aab4-42ae-81ba-96190caefea2
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Income_Group
+		dataType: string
+		lineageTag: 91448efb-8637-416f-b886-017eb5cfd19c
+		summarizeBy: none
+		sourceColumn: Income_Group
+
+	column Is_CIS
+		dataType: string
+		lineageTag: faaa7c46-19a7-4580-8592-0e5aa4ce8f03
+		summarizeBy: none
+		sourceColumn: Is_CIS
+
+	partition Dim_Country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\clean_master_data.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Sel = Table.SelectColumns(Promoted, {"Country_Code", "Country_Name", "Region", "Income_Group", "Is_CIS"}),
+				    Dedup = Table.Distinct(Sel, {"Country_Code"}),
+				    Typed = Table.TransformColumnTypes(Dedup, {{"Country_Code", type text}, {"Country_Name", type text}, {"Region", type text}, {"Income_Group", type text}, {"Is_CIS", type text}})
+				in
+				    Typed
+

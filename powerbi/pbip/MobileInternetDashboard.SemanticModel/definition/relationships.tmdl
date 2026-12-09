@@ -1,0 +1,52 @@
+relationship 8b0d92d3-946a-479e-861c-257bffb53c2b
+	fromColumn: Fact_Mobile_Usage.Country_Code
+	toColumn: Dim_Country.Country_Code
+
+relationship 860c4ebc-5e8b-4ef5-a2a8-e84933ad2f6d
+	fromColumn: Fact_Mobile_Usage.Year
+	toColumn: Dim_Calendar.Year
+
+relationship 6bf59593-5652-45f4-94d9-4550b867fd7d
+	fromColumn: Fact_Mobile_Usage.Region
+	toColumn: Dim_Region.Region
+
+relationship 3a2d38a3-8623-4e09-8bfa-1eb897d43e4d
+	fromColumn: Fact_Group_By.Region
+	toColumn: Dim_Region.Region
+
+relationship 57779d16-6ce1-4f70-9738-cacbb206c9e5
+	fromColumn: Fact_Group_By.Year
+	toColumn: Dim_Calendar.Year
+
+relationship 556d5f37-c120-49cf-9169-d86c74b779f8
+	fromColumn: ML_01_Regression.Country_Code
+	toColumn: Dim_Country.Country_Code
+
+relationship 6243fd85-ff90-41c3-a556-167df68878cd
+	fromColumn: ML_01_Regression.Year
+	toColumn: Dim_Calendar.Year
+
+relationship bb92aa64-3999-4b5b-94b5-0f5f3ba142f3
+	fromColumn: ML_02_Clustering.Country_Code
+	toColumn: Dim_Country.Country_Code
+
+relationship 41694cc0-6810-4d60-bc82-5386a116837a
+	fromColumn: ML_05_TimeSeries.Year
+	toColumn: Dim_Calendar.Year
+
+relationship 054c92f0-39aa-4da4-a9c2-3677fa559cef
+	fromColumn: ML_06_PCA.Country_Code
+	toColumn: Dim_Country.Country_Code
+
+relationship 926f7bb4-0eae-427c-9ccb-dfc33759620e
+	fromColumn: ML_06_PCA.Year
+	toColumn: Dim_Calendar.Year
+
+relationship 0a01604b-9c10-4a6d-a16b-882065c2823d
+	fromColumn: ML_07_Anomalies.Country_Code
+	toColumn: Dim_Country.Country_Code
+
+relationship 4ed416b5-886c-48d6-b396-10c4295f9bb1
+	fromColumn: ML_07_Anomalies.Year
+	toColumn: Dim_Calendar.Year
+

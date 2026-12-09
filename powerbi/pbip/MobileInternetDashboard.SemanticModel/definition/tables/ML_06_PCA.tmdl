@@ -1,0 +1,98 @@
+table ML_06_PCA
+	lineageTag: ab111597-05a0-4857-a2c1-49e8d0d8dfdb
+
+	measure 'PCA Variance Explained 2PC (%)' = MAX(ML_06_PCA[Cumulative_Var_2PC_Pct])
+		formatString: 0.00
+		lineageTag: 48c33ccf-eacc-4b78-bd8e-aee4728e3c24
+
+	measure 'PCA Avg PC1' = AVERAGE(ML_06_PCA[PC1])
+		formatString: 0.00
+		lineageTag: 3eae79d5-248d-4cf1-ac8e-752d2d1208d3
+
+	measure 'PCA Avg PC2' = AVERAGE(ML_06_PCA[PC2])
+		formatString: 0.00
+		lineageTag: e6e5c9c8-6523-4209-bfae-3a9d27901aee
+
+	column Country_Code
+		dataType: string
+		lineageTag: 29f4e97d-311f-45e7-b632-971c470324e1
+		summarizeBy: none
+		sourceColumn: Country_Code
+
+	column Country_Name
+		dataType: string
+		lineageTag: 714c67f2-6091-48ba-9bf0-a5bb27ce3385
+		summarizeBy: none
+		sourceColumn: Country_Name
+
+	column Region
+		dataType: string
+		lineageTag: 232e0649-400f-494e-84aa-660b427857fa
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f6fbc99-93ce-45a9-b175-f11a1338d08b
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Consumption_Tier
+		dataType: string
+		lineageTag: 58ebc41e-b5f5-4618-a3fe-1529d38332d6
+		summarizeBy: none
+		sourceColumn: Consumption_Tier
+
+	column PC1
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 71a787d3-b533-4d6d-a226-4298fd1d6a2f
+		summarizeBy: none
+		sourceColumn: PC1
+
+	column PC2
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 679f0848-e9b0-4de5-856b-5702ad08d3e4
+		summarizeBy: none
+		sourceColumn: PC2
+
+	column PC3
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 33124515-8f36-4c87-b427-c9bae605d582
+		summarizeBy: none
+		sourceColumn: PC3
+
+	column Explained_Var_PC1_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 57bf0a20-85f5-47ad-a5cf-d78109971590
+		summarizeBy: none
+		sourceColumn: Explained_Var_PC1_Pct
+
+	column Explained_Var_PC2_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 03279fe0-29df-4bb8-9d2a-5ec5dfb1543d
+		summarizeBy: none
+		sourceColumn: Explained_Var_PC2_Pct
+
+	column Cumulative_Var_2PC_Pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 98b5f0c2-989a-4a70-8907-1b73ec067870
+		summarizeBy: none
+		sourceColumn: Cumulative_Var_2PC_Pct
+
+	partition ML_06_PCA = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\output\ml_results\06_pca_results.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Country_Code", type text}, {"Country_Name", type text}, {"Region", type text}, {"Year", Int64.Type}, {"Consumption_Tier", type text}, {"PC1", type number}, {"PC2", type number}, {"PC3", type number}, {"Explained_Var_PC1_Pct", type number}, {"Explained_Var_PC2_Pct", type number}, {"Cumulative_Var_2PC_Pct", type number}}, "en-US")
+				in
+				    ChangedType
+

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d6d1cf21a200402d830b",
+  "position": {
+    "x": 648,
+    "y": 146,
+    "z": 5000,
+    "height": 232,
+    "width": 616,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_02_Clustering"
+                    }
+                  },
+                  "Property": "Cluster_Name"
+                }
+              },
+              "queryRef": "ML_02_Clustering.Cluster_Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_02_Clustering"
+                    }
+                  },
+                  "Property": "Cluster Countries Count"
+                }
+              },
+              "queryRef": "ML_02_Clustering.Cluster Countries Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_02_Clustering"
+                    }
+                  },
+                  "Property": "Cluster Avg Traffic (GB/mo)"
+                }
+              },
+              "queryRef": "ML_02_Clustering.Cluster Avg Traffic (GB/mo)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'K-Means елдер кластерлерінің профильдері (2024)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

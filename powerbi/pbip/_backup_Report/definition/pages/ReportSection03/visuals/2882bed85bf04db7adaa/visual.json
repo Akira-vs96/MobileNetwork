@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "2882bed85bf04db7adaa",
+  "position": {
+    "x": 645,
+    "y": 425,
+    "z": 6000,
+    "height": 270,
+    "width": 610,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Region"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Dim_Region.Region",
+              "displayName": "Өңір"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Mobile_Usage"
+                    }
+                  },
+                  "Property": "Total Traffic (PB)"
+                }
+              },
+              "queryRef": "Fact_Mobile_Usage.Total Traffic (PB)",
+              "displayName": "Трафик (ПБ)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Mobile_Usage"
+                    }
+                  },
+                  "Property": "Avg Traffic Per User (GB/mo)"
+                }
+              },
+              "queryRef": "Fact_Mobile_Usage.Avg Traffic Per User (GB/mo)",
+              "displayName": "ГБ/ай"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Mobile_Usage"
+                    }
+                  },
+                  "Property": "Avg GDP per Capita ($)"
+                }
+              },
+              "queryRef": "Fact_Mobile_Usage.Avg GDP per Capita ($)",
+              "displayName": "ЖІӨ ($)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Dim_Region.Region"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Fact_Mobile_Usage.Total Traffic (PB)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Fact_Mobile_Usage.Avg Traffic Per User (GB/mo)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Fact_Mobile_Usage.Avg GDP per Capita ($)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Өңірлер бойынша экономикалық және трафик көрсеткіштері'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

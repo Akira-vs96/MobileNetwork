@@ -1,0 +1,57 @@
+table Strat_Action_Plan
+	lineageTag: 24eefa6c-8cff-400e-9c45-b4c699159c0b
+
+	measure 'Strat Initiatives Count' = COUNTROWS(Strat_Action_Plan)
+		formatString: 0
+		lineageTag: 45b5496a-1894-467b-9fc9-63cb2015ca87
+
+	measure 'Solver 5G Budget ($M)' = 500
+		formatString: $#,##0
+		lineageTag: f7204170-26c9-4210-b60e-c0feb8f4f3ae
+
+	column Бағыт
+		dataType: string
+		lineageTag: 6bbe8808-8259-4d69-9845-2b8f00d9cc41
+		summarizeBy: none
+		sourceColumn: Бағыт
+
+	column Анықталған_мәселе_немесе_тәуекел
+		dataType: string
+		lineageTag: 73f951cb-a37d-4350-8650-e3c764462927
+		summarizeBy: none
+		sourceColumn: Анықталған_мәселе_немесе_тәуекел
+
+	column Ұсынылатын_шешім_іс_шара
+		dataType: string
+		lineageTag: cdeac3d8-694e-4bef-a6e5-9cb9bc3f9369
+		summarizeBy: none
+		sourceColumn: Ұсынылатын_шешім_іс_шара
+
+	column Күтілетін_нәтиже_KPI
+		dataType: string
+		lineageTag: 37414247-a692-45fc-9aba-1a67244829b1
+		summarizeBy: none
+		sourceColumn: Күтілетін_нәтиже_KPI
+
+	column Мерзім
+		dataType: string
+		lineageTag: 4ba2f0ae-1a4b-4402-9844-0ec221272b59
+		summarizeBy: none
+		sourceColumn: Мерзім
+
+	column Басымдық
+		dataType: string
+		lineageTag: 50ba85ca-c7a5-428a-8892-78239bbbe30e
+		summarizeBy: none
+		sourceColumn: Басымдық
+
+	partition Strat_Action_Plan = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\anura\Downloads\BIGDATA A\data\processed\strategic_plan_kz.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Бағыт", type text}, {"Анықталған_мәселе_немесе_тәуекел", type text}, {"Ұсынылатын_шешім_іс_шара", type text}, {"Күтілетін_нәтиже_KPI", type text}, {"Мерзім", type text}, {"Басымдық", type text}}, "en-US")
+				in
+				    ChangedType
+

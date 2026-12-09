@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a852c893d3644b00809c",
+  "position": {
+    "x": 20,
+    "y": 150,
+    "z": 4000,
+    "height": 295,
+    "width": 1235,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Strat_Action_Plan"
+                    }
+                  },
+                  "Property": "Бағыт"
+                }
+              },
+              "queryRef": "Strat_Action_Plan.Бағыт",
+              "displayName": "Бағыт"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Strat_Action_Plan"
+                    }
+                  },
+                  "Property": "Анықталған_мәселе_немесе_тәуекел"
+                }
+              },
+              "queryRef": "Strat_Action_Plan.Анықталған_мәселе_немесе_тәуекел",
+              "displayName": "Мәселе / тәуекел"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Strat_Action_Plan"
+                    }
+                  },
+                  "Property": "Ұсынылатын_шешім_іс_шара"
+                }
+              },
+              "queryRef": "Strat_Action_Plan.Ұсынылатын_шешім_іс_шара",
+              "displayName": "Ұсынылатын іс-шара"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Strat_Action_Plan"
+                    }
+                  },
+                  "Property": "Күтілетін_нәтиже_KPI"
+                }
+              },
+              "queryRef": "Strat_Action_Plan.Күтілетін_нәтиже_KPI",
+              "displayName": "Күтілетін нәтиже (KPI)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Strat_Action_Plan"
+                    }
+                  },
+                  "Property": "Мерзім"
+                }
+              },
+              "queryRef": "Strat_Action_Plan.Мерзім",
+              "displayName": "Мерзім"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Strat_Action_Plan"
+                    }
+                  },
+                  "Property": "Басымдық"
+                }
+              },
+              "queryRef": "Strat_Action_Plan.Басымдық",
+              "displayName": "Басымдық"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Strat_Action_Plan.Бағыт"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Strat_Action_Plan.Анықталған_мәселе_немесе_тәуекел"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Strat_Action_Plan.Ұсынылатын_шешім_іс_шара"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Strat_Action_Plan.Күтілетін_нәтиже_KPI"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Strat_Action_Plan.Мерзім"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Strat_Action_Plan.Басымдық"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Болашаққа арналған стратегиялық шешімдер жоспары (2026–2034 жж.)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
